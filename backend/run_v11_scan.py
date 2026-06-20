@@ -173,7 +173,7 @@ def scan_shop(shop_url):
 
 if __name__ == "__main__":
     print_banner()
-    default_link = "https://shopee.vn/product/886718865/28110915884"
+    default_link = "https://shopee.co.id/product/886718865/28110915884"
     url = input(f"Enter Shop/Product Link (Press Enter for default): ").strip()
     if not url: url = default_link
     scan_shop(url)

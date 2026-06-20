@@ -1,6 +1,6 @@
 /**
  * VuVuMiu Shopee Affiliate - Content Script
- * Chạy trên trang affiliate.shopee.vn và shopee.vn
+ * Chạy trên trang affiliate.shopee.co.id và shopee.co.id
  * Xử lý chuyển link với giao diện người dùng
  */
 
@@ -33,7 +33,7 @@
 
     function isLoggedIn() {
         const url = window.location.href;
-        return url.includes('affiliate.shopee.vn') && !url.includes('login');
+        return url.includes('affiliate.shopee.co.id') && !url.includes('login');
     }
 
     // ============ LINK EXTRACTION ============
@@ -86,14 +86,14 @@
         };
 
         // Make request from page context (uses page cookies)
-        const resp = await fetch('https://affiliate.shopee.vn/api/v3/gql?q=batchCustomLink', {
+        const resp = await fetch('https://affiliate.shopee.co.id/api/v3/gql?q=batchCustomLink', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
                 'csrf-token': csrf,
                 'X-Requested-With': 'XMLHttpRequest',
-                'Referer': 'https://affiliate.shopee.vn/offer/custom_link',
-                'Origin': 'https://affiliate.shopee.vn',
+                'Referer': 'https://affiliate.shopee.co.id/offer/custom_link',
+                'Origin': 'https://affiliate.shopee.co.id',
             },
             body: JSON.stringify(payload),
             credentials: 'include'
@@ -120,7 +120,7 @@
 
         const csrf = getCSRF();
         if (!csrf) {
-            return { success: false, error: 'Không lấy được CSRF token. Vui lòng đăng nhập affiliate.shopee.vn' };
+            return { success: false, error: 'Không lấy được CSRF token. Vui lòng đăng nhập affiliate.shopee.co.id' };
         }
 
         const results = [];
@@ -209,9 +209,9 @@
                         <textarea id="vuvumiu-links" placeholder="Dán link Shopee vào đây, mỗi link một dòng...
 
 Ví dụ:
-https://shopee.vn/product/123/456
+https://shopee.co.id/product/123/456
 https://shp.ee/abc123
-https://s.shopee.vn/xyz"></textarea>
+https://s.shopee.co.id/xyz"></textarea>
                     </div>
                     
                     <div class="vuvumiu-actions">
@@ -339,7 +339,7 @@ https://s.shopee.vn/xyz"></textarea>
 
         // Open affiliate
         panel.querySelector('#vuvumiu-open-affiliate')?.addEventListener('click', () => {
-            window.open('https://affiliate.shopee.vn/offer/custom_link', '_blank');
+            window.open('https://affiliate.shopee.co.id/offer/custom_link', '_blank');
         });
 
         // Drag functionality
@@ -581,12 +581,12 @@ https://s.shopee.vn/xyz"></textarea>
 
     function getPageType() {
         const url = window.location.href;
-        if (url.includes('shopee.vn/product')) return 'Sản phẩm';
-        if (url.includes('shopee.vn/flash-sale')) return 'Flash Sale';
-        if (url.includes('shopee.vn/search')) return 'Tìm kiếm';
-        if (url.includes('shopee.vn/deal')) return 'Deal';
+        if (url.includes('shopee.co.id/product')) return 'Sản phẩm';
+        if (url.includes('shopee.co.id/flash-sale')) return 'Flash Sale';
+        if (url.includes('shopee.co.id/search')) return 'Tìm kiếm';
+        if (url.includes('shopee.co.id/deal')) return 'Deal';
         if (url.includes('affiliate')) return 'Affiliate';
-        if (url.includes('shopee.vn')) return 'Shopee';
+        if (url.includes('shopee.co.id')) return 'Shopee';
         return 'Khác';
     }
 

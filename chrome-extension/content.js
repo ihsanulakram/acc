@@ -1,12 +1,12 @@
 /**
  * Shopee Affiliate Bridge - Content Script
- * Runs on affiliate.shopee.vn and listens for conversion requests
+ * Runs on affiliate.shopee.co.id and listens for conversion requests
  */
 
 (function () {
     'use strict';
 
-    console.log('[Shopee Bridge] Extension loaded on affiliate.shopee.vn');
+    console.log('[Shopee Bridge] Extension loaded on affiliate.shopee.co.id');
 
     // Listen for messages from parent window (popup opener)
     window.addEventListener('message', async function (event) {
@@ -54,7 +54,7 @@
             }));
 
             try {
-                const response = await fetch('https://affiliate.shopee.vn/api/v3/gql', {
+                const response = await fetch('https://affiliate.shopee.co.id/api/v3/gql', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'

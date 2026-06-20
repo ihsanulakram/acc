@@ -40,7 +40,7 @@ const PROXY_URL = process.env.PROXY_URL || '';
 
 const CFG = {
     API: 'https://vuvumiu.uk/shopee_api',
-    SHOPEE_FORM: 'https://affiliate.shopee.vn/offer/custom_link',
+    SHOPEE_FORM: 'https://affiliate.shopee.co.id/offer/custom_link',
     SHOPEE_API: '/api/v3/gql?q=batchCustomLink',
     POLL_MS: 5000,
     BATCH: 8,
@@ -206,7 +206,7 @@ async function callGraphQLApi(urls, csrf) {
             await new Promise(r => setTimeout(r, Math.random() * 500 + 200));
             const resp = await fetch(apiPath, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'csrf-token': csrfToken, 'origin': 'https://affiliate.shopee.vn', 'referer': 'https://affiliate.shopee.vn/offer/custom_link', 'X-Requested-With': 'XMLHttpRequest' },
+                headers: { 'Content-Type': 'application/json', 'csrf-token': csrfToken, 'origin': 'https://affiliate.shopee.co.id', 'referer': 'https://affiliate.shopee.co.id/offer/custom_link', 'X-Requested-With': 'XMLHttpRequest' },
                 body: JSON.stringify(postData),
                 credentials: 'include'
             });
@@ -380,7 +380,7 @@ function findChrome() {
 
     const page = await browser.newPage();
     await page.setViewport({ width: 1920, height: 1080 });
-    await page.goto('https://affiliate.shopee.vn/', { waitUntil: 'domcontentloaded', timeout: 60000 });
+    await page.goto('https://affiliate.shopee.co.id/', { waitUntil: 'domcontentloaded', timeout: 60000 });
     log('Chrome da mo! Hay dang nhap tren man hinh noVNC');
     let savedCount = 0;
 

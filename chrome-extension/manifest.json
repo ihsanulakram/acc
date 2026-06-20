@@ -5,12 +5,12 @@
     "description": "Bridge for converting Shopee links via real browser session",
     "permissions": [],
     "host_permissions": [
-        "https://affiliate.shopee.vn/*"
+        "https://affiliate.shopee.co.id/*"
     ],
     "content_scripts": [
         {
             "matches": [
-                "https://affiliate.shopee.vn/*"
+                "https://affiliate.shopee.co.id/*"
             ],
             "js": [
                 "content.js"

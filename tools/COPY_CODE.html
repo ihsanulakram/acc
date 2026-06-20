@@ -477,7 +477,7 @@ var code = `(function () {
             var discount = pickDiscount(item) || '';
             var sold = pickSold(item) || 0;
             var fsg = pickFlashSaleGroup(item);
-            return { itemid: iid, shopid: sid, name: name, image: image, price: price, finalPrice: price, price_before_discount: priceBefore, discount: discount, sold: sold, url: 'https://shopee.vn/product/' + sid + '/' + iid, flash_sale_stock: fsg ? (fsg.flash_sale_stock || 0) : 0, flash_sale_promotionid: fsg ? (fsg.promotionid || 0) : 0 };
+            return { itemid: iid, shopid: sid, name: name, image: image, price: price, finalPrice: price, price_before_discount: priceBefore, discount: discount, sold: sold, url: 'https://shopee.co.id/product/' + sid + '/' + iid, flash_sale_stock: fsg ? (fsg.flash_sale_stock || 0) : 0, flash_sale_promotionid: fsg ? (fsg.promotionid || 0) : 0 };
         });
         var blob = new Blob([JSON.stringify({ items: cleanItems, total: cleanItems.length, time: new Date().toISOString(), source: window.location.href, promotionId: getPromoIdFromURL() || 'unknown' }, null, 2)], { type: 'application/json' });
         var a = document.createElement('a');

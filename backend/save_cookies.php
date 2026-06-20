@@ -4,8 +4,8 @@
  * With proper CORS headers for cross-origin requests
  */
 
-// CORS Headers - Allow requests from affiliate.shopee.vn
-header("Access-Control-Allow-Origin: https://affiliate.shopee.vn");
+// CORS Headers - Allow requests from affiliate.shopee.co.id
+header("Access-Control-Allow-Origin: https://affiliate.shopee.co.id");
 header("Access-Control-Allow-Methods: POST, OPTIONS");
 header("Access-Control-Allow-Headers: Content-Type");
 header("Access-Control-Allow-Credentials: true");

@@ -1,11 +1,11 @@
 /**
  * 🔍 SHOPEE DEBUG TOOL v1.0
  * ========================
- * Paste vào Console trên https://affiliate.shopee.vn
+ * Paste vào Console trên https://affiliate.shopee.co.id
  * để kiểm tra chính xác Shopee API trả về gì cho từng link
  * 
  * CÁCH DÙNG:
- * 1. Mở https://affiliate.shopee.vn và đăng nhập
+ * 1. Mở https://affiliate.shopee.co.id và đăng nhập
  * 2. F12 → Console
  * 3. Paste toàn bộ code này
  * 4. Nhấn Enter
@@ -22,9 +22,9 @@
     // === TEST LINKS ===
     // Bạn có thể thay đổi các link này để test
     const testLinks = [
-        'https://shopee.vn',
-        'https://s.shopee.vn/3LNAybLf55',
-        'https://shopee.vn/product-test-i.123456.789012',
+        'https://shopee.co.id',
+        'https://s.shopee.co.id/3LNAybLf55',
+        'https://shopee.co.id/product-test-i.123456.789012',
         'https://vn.shp.ee/abc123',
     ];
     
@@ -35,7 +35,7 @@
         console.log('✅ CSRF Token:', csrf.slice(0, 20) + '...');
     } else {
         console.log('%c❌ KHÔNG CÓ CSRF TOKEN! Bạn chưa đăng nhập hoặc session hết hạn.', 'color:red;font-weight:bold');
-        console.log('→ Hãy đăng nhập lại tại https://affiliate.shopee.vn rồi chạy lại script này.');
+        console.log('→ Hãy đăng nhập lại tại https://affiliate.shopee.co.id rồi chạy lại script này.');
         return;
     }
     
@@ -63,7 +63,7 @@
                 'csrf-token': csrf,
                 'X-Requested-With': 'XMLHttpRequest',
                 'Origin': location.origin,
-                'Referer': 'https://affiliate.shopee.vn/offer/custom_link',
+                'Referer': 'https://affiliate.shopee.co.id/offer/custom_link',
             },
             body: JSON.stringify({
                 operationName: 'batchGetCustomLink',
@@ -189,7 +189,7 @@
             console.log('→ Máy đang offline! Kiểm tra mạng.');
         } else if (e.message.includes('Failed to fetch')) {
             console.log('→ Không fetch được Shopee API. Có thể:');
-            console.log('  1. Bạn KHÔNG đang ở trang affiliate.shopee.vn');
+            console.log('  1. Bạn KHÔNG đang ở trang affiliate.shopee.co.id');
             console.log('  2. Shopee server đang lỗi');
         }
     }

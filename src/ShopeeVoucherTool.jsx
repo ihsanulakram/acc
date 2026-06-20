@@ -1594,7 +1594,7 @@ const ShopeeVoucherTool = ({ user }) => {
                                             🔗 Link lưu mã (copy từ nút "Lưu" trên Shopee):
                                         </label>
                                         <input
-                                            placeholder="https://shopee.vn/..."
+                                            placeholder="https://shopee.co.id/..."
                                             className="w-full p-2 border border-green-400 rounded text-sm focus:border-green-600 focus:ring-1 focus:ring-green-500 outline-none"
                                             value={manualSaveLink}
                                             onChange={(e) => setManualSaveLink(e.target.value)}
@@ -1695,7 +1695,7 @@ const ShopeeVoucherTool = ({ user }) => {
                         <div className="flex gap-2">
                             <input
                                 type="text"
-                                placeholder="https://shopee.vn/..."
+                                placeholder="https://shopee.co.id/..."
                                 className="flex-1 px-3 py-2.5 border-2 border-[#FFD4E5] rounded-lg text-sm focus:border-[#FF69B4] outline-none bg-white"
                                 value={productLink}
                                 onChange={(e) => setProductLink(e.target.value)}

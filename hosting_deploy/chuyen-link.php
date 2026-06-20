@@ -574,7 +574,7 @@ $voucherImgUrl = ($__scriptDir === '' || $__scriptDir === '.')
             <textarea id="inputText" placeholder="Dán link hoặc nội dung có chứa link Shopee vào đây...
 
 Ví dụ:
-🔥 Deal hot hôm nay: https://shopee.vn/product/123/456
+🔥 Deal hot hôm nay: https://shopee.co.id/product/123/456
 📦 Mua ngay: https://shp.ee/abc123
 
 Hệ thống sẽ tự động tìm và chuyển tất cả link Shopee thành link tiếp thị liên kết!"></textarea>
@@ -865,7 +865,7 @@ Zalo: https://zalo.me/g/lolwtt855`;
                     document.getElementById('resultText').textContent = 
                         '🔴 Worker chưa xử lý link!\n\n' +
                         '📌 Cách khắc phục:\n' +
-                        '1. Mở tab mới: https://affiliate.shopee.vn\n' +
+                        '1. Mở tab mới: https://affiliate.shopee.co.id\n' +
                         '2. Đăng nhập (nếu chưa)\n' +
                         '3. Chạy Bookmarklet Worker\n' +
                         '4. Bấm "START" trên Worker UI\n' +

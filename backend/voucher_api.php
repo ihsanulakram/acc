@@ -58,9 +58,9 @@ $endpoints = [];
 if ($shop_id) {
     // Shop-level endpoints with pagination (up to 3 pages each)
     $shopEndpoints = [
-        "https://shopee.vn/api/v4/shop/get_voucher_list?shopid=$shop_id&limit=50",
-        "https://shopee.vn/api/v4/seller_voucher/get_voucher_list?shopid=$shop_id&limit=50",
-        "https://shopee.vn/api/v2/voucher/get_shop_vouchers?shopid=$shop_id&limit=50",
+        "https://shopee.co.id/api/v4/shop/get_voucher_list?shopid=$shop_id&limit=50",
+        "https://shopee.co.id/api/v4/seller_voucher/get_voucher_list?shopid=$shop_id&limit=50",
+        "https://shopee.co.id/api/v2/voucher/get_shop_vouchers?shopid=$shop_id&limit=50",
     ];
     
     foreach ($shopEndpoints as $ep) {
@@ -70,21 +70,21 @@ if ($shop_id) {
     }
     
     // Single-request shop endpoints
-    $endpoints[] = "https://shopee.vn/api/v4/shop/get_shop_detail?shopid=$shop_id";
-    $endpoints[] = "https://shopee.vn/api/v4/flash_sale/get_all_itemids?shopid=$shop_id&limit=50";
+    $endpoints[] = "https://shopee.co.id/api/v4/shop/get_shop_detail?shopid=$shop_id";
+    $endpoints[] = "https://shopee.co.id/api/v4/flash_sale/get_all_itemids?shopid=$shop_id&limit=50";
 }
 
 if ($item_id && $shop_id) {
     // Product-specific endpoints
-    $endpoints[] = "https://shopee.vn/api/v4/pdp/v2/voucher/get_shop_vouchers?shopid=$shop_id&itemid=$item_id";
-    $endpoints[] = "https://shopee.vn/api/v4/voucher/get_vouchers_for_item?itemid=$item_id&shopid=$shop_id";
-    $endpoints[] = "https://shopee.vn/api/v4/pdp/v2/voucher/get_applicable_vouchers?itemid=$item_id&shopid=$shop_id";
-    $endpoints[] = "https://shopee.vn/api/v4/pdp/get_promotion?itemid=$item_id&shopid=$shop_id";
-    $endpoints[] = "https://shopee.vn/api/v4/product/get_promotion?itemid=$item_id&shopid=$shop_id";
-    $endpoints[] = "https://shopee.vn/api/v4/recommend/recommend?itemid=$item_id&limit=20";
+    $endpoints[] = "https://shopee.co.id/api/v4/pdp/v2/voucher/get_shop_vouchers?shopid=$shop_id&itemid=$item_id";
+    $endpoints[] = "https://shopee.co.id/api/v4/voucher/get_vouchers_for_item?itemid=$item_id&shopid=$shop_id";
+    $endpoints[] = "https://shopee.co.id/api/v4/pdp/v2/voucher/get_applicable_vouchers?itemid=$item_id&shopid=$shop_id";
+    $endpoints[] = "https://shopee.co.id/api/v4/pdp/get_promotion?itemid=$item_id&shopid=$shop_id";
+    $endpoints[] = "https://shopee.co.id/api/v4/product/get_promotion?itemid=$item_id&shopid=$shop_id";
+    $endpoints[] = "https://shopee.co.id/api/v4/recommend/recommend?itemid=$item_id&limit=20";
     
     // Additional product detail endpoint
-    $endpoints[] = "https://shopee.vn/api/v4/item/get?itemid=$item_id&shopid=$shop_id";
+    $endpoints[] = "https://shopee.co.id/api/v4/item/get?itemid=$item_id&shopid=$shop_id";
 }
 
 // 3. Fetch function with retry logic
@@ -92,10 +92,10 @@ function fetch_url($url, $cookies, $maxRetries = 2) {
     for ($attempt = 0; $attempt <= $maxRetries; $attempt++) {
         $ch = curl_init();
         $headers = [
-            'authority: shopee.vn',
+            'authority: shopee.co.id',
             'accept: application/json',
             'accept-language: vi-VN,vi;q=0.9,en-US;q=0.8,en;q=0.7',
-            'referer: https://shopee.vn/',
+            'referer: https://shopee.co.id/',
             'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
             'x-api-source: pc',
             'x-shopee-language: vi',

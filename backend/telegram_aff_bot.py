@@ -100,7 +100,7 @@ def get_shopee_short_link(original_url):
 
     try:
         response = requests.post(
-            'https://affiliate.shopee.vn/api/v3/gql',
+            'https://affiliate.shopee.co.id/api/v3/gql',
             params={'q': 'batchCustomLink'},
             cookies=cookies,
             headers=headers,

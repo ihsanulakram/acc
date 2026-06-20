@@ -582,7 +582,7 @@ const App = () => {
 
   const generateProductLink = (name, shopid, itemid) => {
     const slug = name ? name.toLowerCase().replace(/[^a-z0-9 -]/g, "").replace(/\s+/g, "-") : "san-pham";
-    return `https://shopee.vn/${slug}-i.${shopid}.${itemid}`;
+    return `https://shopee.co.id/${slug}-i.${shopid}.${itemid}`;
   };
 
   const getShortName = (fullName, price) => {
@@ -658,7 +658,7 @@ const App = () => {
       if (successCount > 0) {
         showNotification(`✅ Đã convert ${successCount}/${links.length} link!`);
       } else {
-        showNotification(`⚠️ Worker chưa xử lý. Hãy mở affiliate.shopee.vn và chạy Worker!`, true);
+        showNotification(`⚠️ Worker chưa xử lý. Hãy mở affiliate.shopee.co.id và chạy Worker!`, true);
       }
 
       return resultMap;
@@ -1601,7 +1601,7 @@ const App = () => {
               <ul className="space-y-3">
                 <li><a href="/gioi-thieu" className="text-gray-400 hover:text-white transition text-sm flex items-center gap-2 group"><span className="w-1 h-1 bg-gray-600 group-hover:bg-[#FF6B6B] rounded-full transition"></span>Về chúng tôi</a></li>
                 <li><a href="/lien-he" className="text-gray-400 hover:text-white transition text-sm flex items-center gap-2 group"><span className="w-1 h-1 bg-gray-600 group-hover:bg-[#FF6B6B] rounded-full transition"></span>Liên hệ</a></li>
-                <li><a href="https://shopee.vn" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition text-sm flex items-center gap-2 group"><span className="w-1 h-1 bg-gray-600 group-hover:bg-[#FF6B6B] rounded-full transition"></span>Shopee Vietnam</a></li>
+                <li><a href="https://shopee.co.id" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition text-sm flex items-center gap-2 group"><span className="w-1 h-1 bg-gray-600 group-hover:bg-[#FF6B6B] rounded-full transition"></span>Shopee Vietnam</a></li>
               </ul>
             </div>
 

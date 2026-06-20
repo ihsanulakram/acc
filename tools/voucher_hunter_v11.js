@@ -127,7 +127,7 @@
 
     async function saveByCode(voucherCode) {
         try {
-            var response = await fetch("https://shopee.vn/api/v2/voucher_wallet/save_voucher", {
+            var response = await fetch("https://shopee.co.id/api/v2/voucher_wallet/save_voucher", {
                 method: "POST",
                 headers: { "Content-Type": "application/json", "x-csrftoken": getCsrf() },
                 body: JSON.stringify({ voucher_code: voucherCode })
@@ -145,7 +145,7 @@
             if (signature) body.signature = signature;
             if (evcode) body.voucher_code = evcode;
 
-            var response = await fetch("https://shopee.vn/api/v2/voucher_wallet/save_voucher", {
+            var response = await fetch("https://shopee.co.id/api/v2/voucher_wallet/save_voucher", {
                 method: "POST",
                 headers: { "Content-Type": "application/json", "x-csrftoken": getCsrf() },
                 body: JSON.stringify(body)
@@ -266,12 +266,12 @@
         var text = prompt(
             '📋 PASTE LINK VOUCHER SHOPEE VÀO ĐÂY\n\n' +
             'Hỗ trợ 1 hoặc nhiều link (mỗi link 1 dòng)\n' +
-            'VD: https://shopee.vn/voucher/details?evcode=...&promotionId=...&signature=...\n\n' +
+            'VD: https://shopee.co.id/voucher/details?evcode=...&promotionId=...&signature=...\n\n' +
             'Paste rồi bấm OK:'
         );
         if (!text || !text.trim()) return;
 
-        if (!getCsrf()) { alert('❌ Chưa đăng nhập Shopee!\n\nĐăng nhập shopee.vn rồi chạy lại.'); return; }
+        if (!getCsrf()) { alert('❌ Chưa đăng nhập Shopee!\n\nĐăng nhập shopee.co.id rồi chạy lại.'); return; }
 
         var links = parseLinks(text);
         if (!links.length) { alert('❌ Không tìm thấy link hợp lệ!\nLink cần chứa promotionId=...'); return; }

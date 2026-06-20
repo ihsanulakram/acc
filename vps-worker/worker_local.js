@@ -12,8 +12,8 @@ const path = require('path');
 
 const CONFIG = {
     API_BASE: 'https://vuvumiu.uk/shopee_api',
-    SHOPEE_FORM_URL: 'https://affiliate.shopee.vn/offer/custom_link',
-    SHOPEE_API_URL: 'https://affiliate.shopee.vn/api/v3/gql?q=batchCustomLink',
+    SHOPEE_FORM_URL: 'https://affiliate.shopee.co.id/offer/custom_link',
+    SHOPEE_API_URL: 'https://affiliate.shopee.co.id/api/v3/gql?q=batchCustomLink',
     POLL_INTERVAL: 3000,
     BATCH_SIZE: 10,
     SESSION_FILE: './session.json',
@@ -155,13 +155,13 @@ async function convertViaApi(urls) {
             };
 
             try {
-                const resp = await fetch('https://affiliate.shopee.vn/api/v3/gql?q=batchCustomLink', {
+                const resp = await fetch('https://affiliate.shopee.co.id/api/v3/gql?q=batchCustomLink', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
                         'csrf-token': csrf,
-                        'authority': 'affiliate.shopee.vn',
-                        'origin': 'https://affiliate.shopee.vn',
+                        'authority': 'affiliate.shopee.co.id',
+                        'origin': 'https://affiliate.shopee.co.id',
                     },
                     body: JSON.stringify(payload),
                     credentials: 'include'
@@ -188,7 +188,7 @@ async function convertViaForm(urls) {
     try {
         // Đảm bảo đang ở trang đúng
         const currentUrl = await driver.getCurrentUrl();
-        if (!currentUrl.includes('affiliate.shopee.vn')) {
+        if (!currentUrl.includes('affiliate.shopee.co.id')) {
             log('Đang mở lại trang affiliate...');
             await driver.get(CONFIG.SHOPEE_FORM_URL);
             await sleep(3000);

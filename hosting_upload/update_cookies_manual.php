@@ -4,8 +4,8 @@ header('Content-Type: application/json');
 
 // User provided JSON
 $rawJson = '{
-    "url": "https://affiliate.shopee.vn/api/v3/gql",
-    "raw_url": "https://affiliate.shopee.vn/api/v3/gql?q=batchCustomLink",
+    "url": "https://affiliate.shopee.co.id/api/v3/gql",
+    "raw_url": "https://affiliate.shopee.co.id/api/v3/gql?q=batchCustomLink",
     "method": "post",
     "cookies": {
         "_QPWSDCXHZQA": "e53c4185-edaa-4756-949c-33bf0f1a8ad8",
@@ -45,9 +45,9 @@ $rawJson = '{
         "affiliate-program-type": "1",
         "content-type": "application/json; charset=UTF-8",
         "csrf-token": "mHkLEsq5-OiYoq1CAlp2IG-qQ88js_0CKwgA",
-        "origin": "https://affiliate.shopee.vn",
+        "origin": "https://affiliate.shopee.co.id",
         "priority": "u=1, i",
-        "referer": "https://affiliate.shopee.vn/offer/custom_link",
+        "referer": "https://affiliate.shopee.co.id/offer/custom_link",
         "sec-ch-ua": "\"Chromium\";v=\"142\", \"Google Chrome\";v=\"142\", \"Not_A Brand\";v=\"99\"",
         "sec-ch-ua-mobile": "?1",
         "sec-ch-ua-platform": "\"Android\"",

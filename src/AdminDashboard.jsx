@@ -371,8 +371,8 @@ Nhóm zalo nhanh 2: https://zalo.me/g/lolwtt855`); // Customizable footer
 
     const extractUrls = (text) => {
         if (typeof text !== 'string') return [];
-        // Improved Regex: Catch https, http, and even naked shopee.vn links (if user has them)
-        // We look for http(s):// OR strings starting with shopee.vn / www.shopee.vn
+        // Improved Regex: Catch https, http, and even naked shopee.co.id links (if user has them)
+        // We look for http(s):// OR strings starting with shopee.co.id / www.shopee.co.id
         const regex = /((https?:\/\/[^\s"']+)|(www\.[^\s"']+)|(shopee\.vn[^\s"']+))/g;
         return text.match(regex) || [];
     };
@@ -568,7 +568,7 @@ Nhóm zalo nhanh 2: https://zalo.me/g/lolwtt855`); // Customizable footer
 
                     // CHECK FOR GLOBAL API ERRORS - Show worker instructions
                     if (data.error) {
-                        setToastMessage("⚠️ Chuyển đổi từ server không khả dụng.\n\n✅ GIẢI PHÁP: Sử dụng Browser Worker\n\n1. Mở https://affiliate.shopee.vn\n2. Paste code Worker vào Console (F12)\n3. Click 'BẮT ĐẦU CHẠY'\n\nLinks sẽ tự động được xử lý!");
+                        setToastMessage("⚠️ Chuyển đổi từ server không khả dụng.\n\n✅ GIẢI PHÁP: Sử dụng Browser Worker\n\n1. Mở https://affiliate.shopee.co.id\n2. Paste code Worker vào Console (F12)\n3. Click 'BẮT ĐẦU CHẠY'\n\nLinks sẽ tự động được xử lý!");
                         return;
                     }
 
@@ -1061,7 +1061,7 @@ Nhóm zalo nhanh 2: https://zalo.me/g/lolwtt855`); // Customizable footer
                                     {!processedFile ? (
                                         <textarea
                                             className="w-full bg-[#FFF8E1] border-2 border-[#FFE0B2] rounded-xl px-4 py-3 text-[#3E2723] text-sm focus:border-[#FF8A65] outline-none h-32 resize-none custom-scrollbar"
-                                            placeholder="https://shopee.vn/product/...\nhttps://shopee.vn/product/..."
+                                            placeholder="https://shopee.co.id/product/...\nhttps://shopee.co.id/product/..."
                                             value={convertInput}
                                             onChange={e => setConvertInput(e.target.value)}
                                         ></textarea>
@@ -1514,7 +1514,7 @@ Nhóm zalo nhanh 2: https://zalo.me/g/lolwtt855`); // Customizable footer
                                             </li>
                                             <li className="flex gap-3">
                                                 <span className="flex-shrink-0 w-6 h-6 bg-[#1565C0] text-white rounded-full flex items-center justify-center font-bold text-xs">3</span>
-                                                <span>Mở trang <a href="https://shopee.vn" target="_blank" rel="noopener noreferrer" className="text-[#ee4d2d] font-bold underline">Shopee.vn</a> (trang tìm kiếm hoặc Flash Sale)</span>
+                                                <span>Mở trang <a href="https://shopee.co.id" target="_blank" rel="noopener noreferrer" className="text-[#ee4d2d] font-bold underline">shopee.co.id</a> (trang tìm kiếm hoặc Flash Sale)</span>
                                             </li>
                                             <li className="flex gap-3">
                                                 <span className="flex-shrink-0 w-6 h-6 bg-[#1565C0] text-white rounded-full flex items-center justify-center font-bold text-xs">4</span>
