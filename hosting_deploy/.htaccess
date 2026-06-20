@@ -1,0 +1,10 @@
+# Clean URLs for vuvumiu.uk
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Clean URL: /chuyen-link -> chuyen-link.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^chuyen-link$ chuyen-link.php [L,QSA]
+</IfModule>

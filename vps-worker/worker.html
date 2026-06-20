@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Shopee Worker</title>
+</head>
+
+<body style="font-family:Arial;padding:20px;background:#1a1a2e;color:#fff">
+    <h1>🛒 Shopee Worker</h1>
+    <p id="status">Đang chạy...</p>
+    <script>
+        const API = "https://vuvumiu.uk/shopee_api";
+        async function run() {
+            try {
+                const r = await fetch(API + "/queue");
+                const d = await r.json();
+                if (d.pending && d.pending.length > 0) {
+                    document.getElementById("status").innerText = "Đang xử lý " + d.pending.length + " tasks...";
+                    for (const t of d.pending) {
+                        const csrf = document.cookie.match(/csrftoken=([^;]+)/)?.[1] || "";
+                        const res = await fetch("https://affiliate.shopee.vn/api/v3/gql?q=batchCustomLink", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json", "csrf-token": csrf },
+                            body: JSON.stringify({
+                                operationName: "batchGetCustomLink",
+                                query: "query batchGetCustomLink($linkParams:[CustomLinkParam!],$sourceCaller:SourceCaller){batchCustomLink(linkParams:$linkParams,sourceCaller:$sourceCaller){shortLink longLink failCode}}",
+                                variables: { linkParams: t.links.map(u => ({ originalLink: u, advancedLinkParams: {} })), sourceCaller: "CUSTOM_LINK_CALLER" }
+                            }),
+                            credentials: "include"
+                        });
+                        const json = await res.json();
+                        await fetch(API + "/result", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({ task_id: t.id, results: json.data?.batchCustomLink || [] })
+                        });
+                    }
+                    document.getElementById("status").innerText = "✅ Xong " + d.pending.length + " tasks!";
+                } else {
+                    document.getElementById("status").innerText = "⏳ Không có task. Đợi 10s...";
+                }
+            } catch (e) {
+                document.getElementById("status").innerText = "❌ Lỗi: " + e.message;
+            }
+            setTimeout(run, 10000);
+        }
+        run();
+    </script>
+</body>
+
+</html>

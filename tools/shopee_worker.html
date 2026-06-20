@@ -1,0 +1,140 @@
+(async function () {
+    const API_BASE = 'https://vuvumiu.uk/shopee_api';
+    const POLL_INTERVAL = 50;
+    const BATCH_SIZE = 50;
+
+    const ui = document.createElement('div');
+    ui.id = 'shopee-worker-ui';
+    ui.innerHTML = `<style>#shopee-worker-ui{position:fixed;bottom:20px;right:20px;width:420px;background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);border-radius:20px;padding:20px;z-index:999999;font-family:-apple-system,sans-serif;color:white;box-shadow:0 20px 60px rgba(0,0,0,0.6)}#shopee-worker-ui h3{margin:0 0 12px;font-size:18px}#shopee-worker-ui .stats{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-bottom:15px}#shopee-worker-ui .stat{background:rgba(255,255,255,0.1);padding:8px;border-radius:10px;text-align:center}#shopee-worker-ui .stat b{font-size:20px;display:block;color:#00ff88}#shopee-worker-ui .stat small{font-size:9px;opacity:0.7}#shopee-worker-ui button{width:100%;padding:14px;border:none;border-radius:12px;font-size:15px;font-weight:bold;cursor:pointer}#shopee-worker-ui .btn-start{background:linear-gradient(135deg,#e94560,#ff6b6b);color:white}#shopee-worker-ui .btn-stop{background:#c0392b;color:white}#shopee-worker-ui .log{max-height:120px;overflow-y:auto;font-size:10px;margin-top:12px;padding:8px;background:rgba(0,0,0,0.4);border-radius:10px;font-family:monospace}</style>
+    <button onclick="document.getElementById('shopee-worker-ui').remove()" style="position:absolute;top:10px;right:15px;width:auto;padding:5px 10px;background:transparent;color:#888;font-size:18px">×</button>
+    <h3>🚀 HYPER WORKER v4.0</h3>
+    <div class="stats">
+        <div class="stat"><b id="st-done">0</b><small>Xong</small></div>
+        <div class="stat"><b id="st-pending">0</b><small>Chờ</small></div>
+        <div class="stat"><b id="st-speed">0</b><small>/phút</small></div>
+        <div class="stat"><b id="st-est">-</b><small>còn lại</small></div>
+    </div>
+    <button id="worker-toggle" class="btn-start" onclick="window.toggleWorker()">🚀 HYPER START</button>
+    <div id="worker-log" class="log"></div>`;
+
+    if (document.getElementById('shopee-worker-ui')) document.getElementById('shopee-worker-ui').remove();
+    document.body.appendChild(ui);
+
+    let isRunning = false;
+    let totalDone = 0;
+    let startTime = null;
+    let lastPending = 0;
+
+    const log = (msg, ok = true) => {
+        const d = document.getElementById('worker-log');
+        const t = new Date().toLocaleTimeString('vi-VN', { hour12: false });
+        d.innerHTML = `<div style="color:${ok ? '#00ff88' : '#ff6b6b'}">[${t}] ${msg}</div>` + d.innerHTML;
+        if (d.children.length > 20) d.lastChild.remove();
+    };
+
+    const updateStats = (pending = 0) => {
+        document.getElementById('st-done').textContent = totalDone;
+        document.getElementById('st-pending').textContent = pending;
+        lastPending = pending;
+        if (startTime) {
+            const mins = (Date.now() - startTime) / 60000;
+            const speed = mins > 0.01 ? Math.round(totalDone / mins) : 0;
+            document.getElementById('st-speed').textContent = speed;
+            if (speed > 0 && pending > 0) {
+                const etaMins = pending / speed;
+                document.getElementById('st-est').textContent = etaMins < 1 ? `${Math.round(etaMins * 60)}s` : `${etaMins.toFixed(1)}m`;
+            } else {
+                document.getElementById('st-est').textContent = '-';
+            }
+        }
+    };
+
+    const fetchBatch = async () => {
+        const res = await fetch(`${API_BASE}/worker_api.php?action=get_pending_batch`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ limit: BATCH_SIZE })
+        });
+        return (await res.json()).tasks || [];
+    };
+
+    const convertBatch = async (urls) => {
+        const csrf = document.cookie.match(/csrftoken=([^;]+)/)?.[1] || '';
+        const linkParams = urls.map(url => ({ originalLink: url, advancedLinkParams: {} }));
+
+        const res = await fetch('/api/v3/gql?q=batchCustomLink', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'csrf-token': csrf },
+            body: JSON.stringify({
+                operationName: 'batchGetCustomLink',
+                query: `query batchGetCustomLink($linkParams:[CustomLinkParam!],$sourceCaller:SourceCaller){batchCustomLink(linkParams:$linkParams,sourceCaller:$sourceCaller){shortLink longLink failCode}}`,
+                variables: { linkParams, sourceCaller: 'CUSTOM_LINK_CALLER' }
+            }),
+            credentials: 'include'
+        });
+        return res.json();
+    };
+
+    const completeBatch = async (results) => {
+        await fetch(`${API_BASE}/worker_api.php?action=complete_batch`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ results })
+        });
+    };
+
+    const loop = async () => {
+        while (isRunning) {
+            try {
+                const tasks = await fetchBatch();
+                updateStats(tasks.length);
+
+                if (tasks.length > 0) {
+                    const urls = tasks.map(t => t.original_link);
+                    const data = await convertBatch(urls);
+                    const shopeeResults = data?.data?.batchCustomLink || [];
+
+                    const batchResults = [];
+                    let success = 0;
+                    for (let i = 0; i < tasks.length; i++) {
+                        const task = tasks[i];
+                        const r = shopeeResults[i];
+                        if (r?.shortLink) {
+                            batchResults.push({ id: task.id, short_link: r.shortLink, error: null });
+                            success++;
+                        } else {
+                            batchResults.push({ id: task.id, short_link: null, error: r?.failCode || 'Error' });
+                        }
+                    }
+
+                    await completeBatch(batchResults);
+
+                    totalDone += success;
+                    log(`✅ ${success}/${tasks.length} | Total: ${totalDone}`);
+                    updateStats(0);
+                }
+            } catch (e) { log('❌ ' + e.message, false); }
+
+            if (isRunning) await new Promise(r => setTimeout(r, POLL_INTERVAL));
+        }
+    };
+
+    window.toggleWorker = function () {
+        const btn = document.getElementById('worker-toggle');
+        if (!isRunning) {
+            isRunning = true;
+            startTime = Date.now();
+            totalDone = 0;
+            btn.textContent = '⏹ STOP';
+            btn.className = 'btn-stop';
+            log('🚀 HYPER MODE - 50 link/batch!');
+            loop();
+        } else {
+            isRunning = false;
+            btn.textContent = '🚀 HYPER START';
+            btn.className = 'btn-start';
+            log('🛑 Stopped.');
+        }
+    };
+
+    log('🚀 HYPER Worker v4.0 ready!');
+    log('💡 Tip: Mở 2-3 tab Worker để nhanh hơn!');
+})();

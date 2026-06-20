@@ -1,0 +1,12 @@
+{
+  "name": "shopee-worker-local",
+  "version": "1.0.0",
+  "description": "Shopee Affiliate Worker - Chay tren may local",
+  "main": "worker_local.js",
+  "scripts": {
+    "start": "node worker_local.js"
+  },
+  "dependencies": {
+    "selenium-webdriver": "^4.15.0"
+  }
+}

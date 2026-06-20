@@ -1,0 +1,5 @@
+open root:Shopee@2026@103.232.121.96
+cd /root/shopee-worker
+option confirm off
+put "c:\Users\ADMIN\Downloads\Tool Flash sale\shopee-hunter\vps-worker\worker.js" worker.js
+exit

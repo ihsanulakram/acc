@@ -1,0 +1,577 @@
+/**
+ * VuVuMiu Shopee Affiliate - Content Script Styles
+ */
+
+/* ============ PANEL ============ */
+#vuvumiu-panel {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 400px;
+    max-width: calc(100vw - 40px);
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15), 0 2px 8px rgba(0, 0, 0, 0.1);
+    z-index: 2147483647;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 13px;
+    color: #333;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+#vuvumiu-panel.minimized .vuvumiu-content,
+#vuvumiu-panel.minimized .vuvumiu-footer {
+    display: none;
+}
+
+#vuvumiu-panel.minimized {
+    width: auto;
+    min-width: 200px;
+}
+
+/* ============ HEADER ============ */
+.vuvumiu-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: linear-gradient(135deg, #ff6b35, #f83600);
+    color: white;
+    cursor: move;
+}
+
+.vuvumiu-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.vuvumiu-logo {
+    font-size: 18px;
+}
+
+.vuvumiu-controls {
+    display: flex;
+    gap: 4px;
+}
+
+.vuvumiu-btn-icon {
+    width: 24px;
+    height: 24px;
+    border: none;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.vuvumiu-btn-icon:hover {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+/* ============ TABS ============ */
+.vuvumiu-tabs {
+    display: flex;
+    border-bottom: 1px solid #eee;
+    background: #fafafa;
+}
+
+.vuvumiu-tab {
+    flex: 1;
+    padding: 10px 8px;
+    border: none;
+    background: transparent;
+    font-size: 12px;
+    font-weight: 600;
+    color: #888;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-bottom: 2px solid transparent;
+}
+
+.vuvumiu-tab:hover {
+    color: #f83600;
+    background: #f0f0f0;
+}
+
+.vuvumiu-tab.active {
+    color: #f83600;
+    border-bottom-color: #f83600;
+    background: white;
+}
+
+/* ============ CONTENT ============ */
+.vuvumiu-content {
+    max-height: 450px;
+    overflow-y: auto;
+}
+
+.vuvumiu-tab-content {
+    display: none;
+    padding: 16px;
+}
+
+.vuvumiu-tab-content.active {
+    display: block;
+}
+
+/* ============ INPUT ============ */
+.vuvumiu-input-area textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 12px;
+    resize: vertical;
+    transition: border-color 0.2s;
+    box-sizing: border-box;
+    background: #fafafa;
+}
+
+.vuvumiu-input-area textarea:focus {
+    outline: none;
+    border-color: #f83600;
+    background: white;
+}
+
+.vuvumiu-input-area textarea::placeholder {
+    color: #aaa;
+}
+
+/* ============ BUTTONS ============ */
+.vuvumiu-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.vuvumiu-btn {
+    flex: 1;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s;
+}
+
+.vuvumiu-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.vuvumiu-btn .btn-icon {
+    font-size: 14px;
+}
+
+.vuvumiu-btn.primary {
+    background: linear-gradient(135deg, #ff6b35, #f83600);
+    color: white;
+}
+
+.vuvumiu-btn.primary:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(248, 54, 0, 0.3);
+}
+
+.vuvumiu-btn.secondary {
+    background: #f0f0f0;
+    color: #555;
+}
+
+.vuvumiu-btn.secondary:hover:not(:disabled) {
+    background: #e0e0e0;
+}
+
+.vuvumiu-btn.success {
+    background: linear-gradient(135deg, #11998e, #38ef7d);
+    color: white;
+}
+
+.vuvumiu-btn.success:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(56, 239, 125, 0.3);
+}
+
+.vuvumiu-btn-small {
+    padding: 4px 10px;
+    border: none;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    background: #f0f0f0;
+    color: #555;
+    transition: all 0.2s;
+}
+
+.vuvumiu-btn-small:hover {
+    background: #e0e0e0;
+}
+
+.vuvumiu-btn-xsmall {
+    padding: 2px 6px;
+    border: none;
+    border-radius: 4px;
+    font-size: 10px;
+    cursor: pointer;
+    background: #e0e0e0;
+    transition: all 0.2s;
+}
+
+.vuvumiu-btn-xsmall:hover {
+    background: #d0d0d0;
+}
+
+/* ============ PROGRESS ============ */
+.vuvumiu-progress {
+    margin-top: 12px;
+}
+
+.vuvumiu-progress-bar {
+    height: 6px;
+    background: #e0e0e0;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.vuvumiu-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff6b35, #f83600);
+    border-radius: 3px;
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+.vuvumiu-progress-text {
+    text-align: center;
+    font-size: 11px;
+    color: #888;
+    margin-top: 6px;
+}
+
+/* ============ RESULTS ============ */
+.vuvumiu-results {
+    margin-top: 12px;
+}
+
+.vuvumiu-results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #555;
+}
+
+.vuvumiu-results-list {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.vuvumiu-result-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    margin-bottom: 4px;
+    font-size: 12px;
+}
+
+.vuvumiu-result-item.success {
+    background: #e8f5e9;
+    border: 1px solid #a5d6a7;
+}
+
+.vuvumiu-result-item.error {
+    background: #ffebee;
+    border: 1px solid #ef9a9a;
+}
+
+.result-short {
+    flex: 1;
+    overflow: hidden;
+}
+
+.result-link {
+    color: #2e7d32;
+    text-decoration: none;
+    font-weight: 600;
+    word-break: break-all;
+}
+
+.result-link:hover {
+    text-decoration: underline;
+}
+
+.result-original {
+    flex: 1;
+    color: #c62828;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.result-error {
+    font-size: 10px;
+    color: #999;
+}
+
+.vuvumiu-copy-btn {
+    padding: 4px 8px;
+    border: none;
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 11px;
+    transition: background 0.2s;
+}
+
+.vuvumiu-copy-btn:hover {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+/* ============ SCAN ============ */
+.vuvumiu-scan-info {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.vuvumiu-stat {
+    flex: 1;
+    text-align: center;
+    padding: 12px;
+    background: #f8f8f8;
+    border-radius: 10px;
+}
+
+.stat-value {
+    display: block;
+    font-size: 24px;
+    font-weight: 700;
+    color: #f83600;
+}
+
+.stat-label {
+    display: block;
+    font-size: 10px;
+    color: #888;
+    margin-top: 2px;
+}
+
+.vuvumiu-scan-list {
+    max-height: 200px;
+    overflow-y: auto;
+    background: #f8f8f8;
+    border-radius: 8px;
+    padding: 8px;
+}
+
+.vuvumiu-scan-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px;
+    border-radius: 6px;
+    font-size: 11px;
+    transition: background 0.2s;
+}
+
+.vuvumiu-scan-item:hover {
+    background: #eee;
+}
+
+.scan-index {
+    width: 20px;
+    height: 20px;
+    background: #f83600;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.scan-link {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #333;
+}
+
+.vuvumiu-scan-more {
+    text-align: center;
+    color: #888;
+    font-size: 11px;
+    padding: 8px;
+}
+
+.vuvumiu-empty {
+    text-align: center;
+    color: #aaa;
+    padding: 20px;
+    font-size: 12px;
+}
+
+/* ============ HISTORY ============ */
+.vuvumiu-history-stats {
+    margin-bottom: 12px;
+}
+
+.vuvumiu-history-list {
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.vuvumiu-history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+    background: #f8f8f8;
+    border-radius: 8px;
+    margin-bottom: 4px;
+}
+
+.history-short {
+    flex: 1;
+    font-size: 11px;
+    font-weight: 600;
+    color: #2e7d32;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.history-time {
+    font-size: 10px;
+    color: #aaa;
+    flex-shrink: 0;
+    margin-left: 8px;
+}
+
+/* ============ FOOTER ============ */
+.vuvumiu-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    border-top: 1px solid #eee;
+    background: #fafafa;
+}
+
+.vuvumiu-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: #888;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.status-dot.online {
+    background: #4caf50;
+}
+
+.status-dot.offline {
+    background: #f44336;
+}
+
+/* ============ TOAST ============ */
+.vuvumiu-toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #333;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 2147483647;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.vuvumiu-toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+.vuvumiu-toast.success {
+    background: linear-gradient(135deg, #11998e, #38ef7d);
+}
+
+.vuvumiu-toast.error {
+    background: linear-gradient(135deg, #e94560, #ff6b6b);
+}
+
+/* ============ SCROLLBAR ============ */
+.vuvumiu-content::-webkit-scrollbar,
+.vuvumiu-results-list::-webkit-scrollbar,
+.vuvumiu-scan-list::-webkit-scrollbar,
+.vuvumiu-history-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.vuvumiu-content::-webkit-scrollbar-track,
+.vuvumiu-results-list::-webkit-scrollbar-track,
+.vuvumiu-scan-list::-webkit-scrollbar-track,
+.vuvumiu-history-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.vuvumiu-content::-webkit-scrollbar-thumb,
+.vuvumiu-results-list::-webkit-scrollbar-thumb,
+.vuvumiu-scan-list::-webkit-scrollbar-thumb,
+.vuvumiu-history-list::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 3px;
+}
+
+.vuvumiu-content::-webkit-scrollbar-thumb:hover,
+.vuvumiu-results-list::-webkit-scrollbar-thumb:hover,
+.vuvumiu-scan-list::-webkit-scrollbar-thumb:hover,
+.vuvumiu-history-list::-webkit-scrollbar-thumb:hover {
+    background: #aaa;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 450px) {
+    #vuvumiu-panel {
+        width: calc(100vw - 20px);
+        right: 10px;
+        bottom: 10px;
+    }
+}

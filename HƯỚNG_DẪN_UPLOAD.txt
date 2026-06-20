@@ -1,0 +1,69 @@
+📦 HƯỚNG DẪN UPLOAD LÊN HOSTING
+================================
+
+✅ FILE ZIP: shopee_api_READY.zip
+✅ ĐÃ CẤU HÌNH SẴN - KHÔNG CẦN SỬA GÌ!
+
+📋 NỘI DUNG:
+------------
+✅ db_connect.php (đã có credentials đúng)
+   - User: tino1701_swedish_cl
+   - Password: (empty)
+   - Database: vuvumiu_shopee_hunter_db
+
+✅ save_vouchers.php
+✅ get_vouchers.php  
+✅ delete_voucher.php
+✅ create_vouchers_table.sql (để tham khảo)
+
+🚀 CÁCH UPLOAD:
+---------------
+1. Login cPanel: vuvumiu.uk/cpanel
+
+2. File Manager → public_html/
+
+3. Tạo folder "shopee_api" (nếu chưa có)
+
+4. Vào folder shopee_api/
+
+5. Upload file shopee_api_READY.zip
+
+6. Right-click ZIP → Extract
+
+7. Xóa file ZIP (không cần nữa)
+
+8. Set permissions 644 cho tất cả files PHP
+
+✅ TEST:
+--------
+Mở browser:
+https://vuvumiu.uk/shopee_api/get_vouchers.php
+
+Nếu thấy:
+{
+  "success": true,
+  "vouchers": [],
+  "total": 0
+}
+
+→ THÀNH CÔNG! ✅
+
+🎉 SỬ DỤNG:
+------------
+1. Quay lại React app (localhost)
+2. Refresh (F5)
+3. Import vouchers
+4. ✅ Sẽ lưu vào database hosting!
+
+⚠️ LƯU Ý:
+----------
+- Database đã có sẵn: vuvumiu_shopee_hunter_db
+- Table vouchers đã tồn tại ✅
+- Không cần sửa db_connect.php
+- Chỉ cần upload và extract thôi!
+
+🆘 NẾU LỖI:
+------------
+Test endpoint get_vouchers.php trước
+→ Nếu lỗi, xem JSON error message chi tiết
+→ Check lại permissions (phải 644)

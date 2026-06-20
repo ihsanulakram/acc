@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Setup Database - Shopee Voucher Manager</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .status {
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+        }
+
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 2px solid #bee5eb;
+        }
+
+        pre {
+            background: #f4f4f4;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border-left: 4px solid #667eea;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 10px 5px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .step {
+            background: #f8f9fa;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🛠️ Setup Database - Shopee Voucher Manager</h1>
+        <p><strong>Mục đích:</strong> Tạo table `vouchers` và kiểm tra kết nối database</p>
+
+        <div id="result"></div>
+
+        <div class="step">
+            <h3>Bước 1: Kiểm tra kết nối database</h3>
+            <button onclick="testConnection()">🔍 Test Connection</button>
+        </div>
+
+        <div class="step">
+            <h3>Bước 2: Tạo table vouchers</h3>
+            <button onclick="createTable()">🔨 Create Table</button>
+        </div>
+
+        <div class="step">
+            <h3>Bước 3: Kiểm tra table đã tạo</h3>
+            <button onclick="verifyTable()">✅ Verify Table</button>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:8000/backend';
+
+        async function testConnection() {
+            const result = document.getElementById('result');
+            result.innerHTML = '<div class="info">⏳ Đang kiểm tra kết nối...</div>';
+
+            try {
+                const response = await fetch(API_URL + '/check_connection.php');
+                const data = await response.json();
+
+                if (data.success) {
+                    result.innerHTML = '<div class="success">✅ Kết nối database thành công!<br>Database: ' + data.database + '</div>';
+                } else {
+                    result.innerHTML = '<div class="error">❌ Lỗi kết nối: ' + data.message + '</div>';
+                }
+            } catch (error) {
+                result.innerHTML = '<div class="error">❌ Không thể kết nối tới backend API<br>Error: ' + error.message + '<br><br>Hãy chắc chắn backend server đang chạy trên port 8000</div>';
+            }
+        }
+
+        async function createTable() {
+            const result = document.getElementById('result');
+            result.innerHTML = '<div class="info">⏳ Đang tạo table...</div>';
+
+            try {
+                const response = await fetch(API_URL + '/create_vouchers_table.php');
+                const text = await response.text();
+
+                if (text.includes('successfully') || text.includes('✅')) {
+                    result.innerHTML = '<div class="success">✅ Table "vouchers" đã được tạo thành công!<br><pre>' + text + '</pre></div>';
+                } else {
+                    result.innerHTML = '<div class="error">⚠️ Có warning hoặc table đã tồn tại:<br><pre>' + text + '</pre></div>';
+                }
+            } catch (error) {
+                result.innerHTML = '<div class="error">❌ Lỗi tạo table: ' + error.message + '</div>';
+            }
+        }
+
+        async function verifyTable() {
+            const result = document.getElementById('result');
+            result.innerHTML = '<div class="info">⏳ Đang kiểm tra table...</div>';
+
+            try {
+                const response = await fetch(API_URL + '/get_vouchers.php');
+                const data = await response.json();
+
+                if (data.success) {
+                    result.innerHTML = '<div class="success">✅ Table "vouchers" hoạt động tốt!<br>Số lượng vouchers hiện có: ' + data.total + '</div>';
+                } else {
+                    result.innerHTML = '<div class="error">❌ Table chưa được tạo hoặc có lỗi: ' + JSON.stringify(data) + '</div>';
+                }
+            } catch (error) {
+                result.innerHTML = '<div class="error">❌ Lỗi kiểm tra: ' + error.message + '</div>';
+            }
+        }
+    </script>
+</body>
+
+</html>

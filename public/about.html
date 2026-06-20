@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Về Chúng Tôi - Vuvumiu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #faf5ff 0%, #ffffff 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+            color: white;
+            padding: 24px 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-inner {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .header p {
+            font-size: 13px;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+
+        .content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 32px 16px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            color: white;
+            margin-bottom: 32px;
+            box-shadow: 0 10px 40px rgba(168, 85, 247, 0.3);
+        }
+
+        .hero h2 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .section {
+            margin-bottom: 32px;
+        }
+
+        .section h2 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section p {
+            color: #4b5563;
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+
+        .section ul {
+            color: #4b5563;
+            line-height: 1.8;
+            padding-left: 24px;
+        }
+
+        .section li {
+            margin-bottom: 8px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .feature {
+            background: #faf5ff;
+            padding: 20px;
+            border-radius: 16px;
+        }
+
+        .feature h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feature p {
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        .partner-box {
+            background: #f9fafb;
+            padding: 20px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .partner-logo {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #f97316, #ea580c);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .checkmark {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .checkmark .check {
+            width: 24px;
+            height: 24px;
+            background: #10b981;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .contact-item {
+            background: linear-gradient(135deg, #faf5ff, #fdf2f8);
+            padding: 16px;
+            border-radius: 12px;
+        }
+
+        .contact-item .label {
+            font-size: 12px;
+            color: #9ca3af;
+            margin-bottom: 4px;
+        }
+
+        .contact-item .value {
+            font-weight: 700;
+            color: #1f2937;
+        }
+
+        .back-home {
+            text-align: center;
+            margin-top: 32px;
+        }
+
+        .back-home a {
+            color: #a855f7;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: #faf5ff;
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .back-home a:hover {
+            background: #f3e8ff;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-inner">
+            <a href="/" class="back-btn">←</a>
+            <div>
+                <h1>👥 Về Chúng Tôi</h1>
+                <p>Vuvumiu - Săn Sale Thông Minh</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="hero">
+            <h2>🔥 Vuvumiu</h2>
+            <p>Nền tảng tổng hợp khuyến mãi Shopee hàng đầu Việt Nam</p>
+        </div>
+
+        <div class="card">
+            <div class="section">
+                <h2>🎯 Sứ Mệnh Của Chúng Tôi</h2>
+                <p><strong>Vuvumiu</strong> ra đời với sứ mệnh giúp người mua hàng Việt Nam <strong>tiết kiệm thời gian
+                        và tiền bạc</strong> khi mua sắm trực tuyến. Chúng tôi tổng hợp các chương trình Flash Sale, mã
+                    giảm giá và ưu đãi hấp dẫn từ Shopee - sàn thương mại điện tử lớn nhất Việt Nam - để bạn không bỏ lỡ
+                    bất kỳ deal nào.</p>
+            </div>
+
+            <div class="section">
+                <h2>⚡ Chúng Tôi Làm Gì?</h2>
+                <div class="features">
+                    <div class="feature">
+                        <h3>🛒 Tổng hợp Flash Sale</h3>
+                        <p>Tự động cập nhật sản phẩm giảm giá sốc từ các đợt Flash Sale Shopee</p>
+                    </div>
+                    <div class="feature">
+                        <h3>📈 So sánh giá</h3>
+                        <p>Hiển thị giá gốc và giá sale để bạn biết tiết kiệm được bao nhiêu</p>
+                    </div>
+                    <div class="feature">
+                        <h3>🏆 Deal chất lượng</h3>
+                        <p>Lọc và đề xuất những deal thực sự đáng mua, giảm giá thật</p>
+                    </div>
+                    <div class="feature">
+                        <h3>💚 Miễn phí 100%</h3>
+                        <p>Sử dụng hoàn toàn miễn phí, không thu phí người dùng</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>✅ Công Nghệ & Đối Tác</h2>
+                <p>Vuvumiu sử dụng <strong>Shopee Open Platform API</strong> chính thức để:</p>
+                <ul>
+                    <li>Tạo liên kết tiếp thị liên kết (affiliate links) hợp pháp</li>
+                    <li>Đảm bảo thông tin sản phẩm chính xác và cập nhật</li>
+                    <li>Tuân thủ các quy định và chính sách của Shopee</li>
+                    <li>Bảo vệ quyền lợi người mua hàng</li>
+                </ul>
+                <div class="partner-box">
+                    <div class="partner-logo">S</div>
+                    <div>
+                        <strong style="color: #1f2937;">Đối tác chính thức</strong>
+                        <p style="color: #6b7280; margin: 4px 0 0 0; font-size: 14px;">Shopee Affiliate Program Vietnam
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Tại Sao Chọn Vuvumiu?</h2>
+                <div class="checkmark">
+                    <div class="check">✓</div>
+                    <p><strong>Cập nhật nhanh:</strong> Deal mới được cập nhật liên tục 24/7</p>
+                </div>
+                <div class="checkmark">
+                    <div class="check">✓</div>
+                    <p><strong>Dễ sử dụng:</strong> Giao diện thân thiện, tải nhanh trên mọi thiết bị</p>
+                </div>
+                <div class="checkmark">
+                    <div class="check">✓</div>
+                    <p><strong>An toàn:</strong> Liên kết dẫn thẳng đến Shopee, không qua trung gian</p>
+                </div>
+                <div class="checkmark">
+                    <div class="check">✓</div>
+                    <p><strong>Minh bạch:</strong> Thông tin giá cả rõ ràng, không lừa đảo</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>👥 Đội Ngũ</h2>
+                <p>Vuvumiu được phát triển bởi một nhóm các bạn trẻ Việt Nam đam mê công nghệ và thương mại điện tử.
+                    Chúng tôi luôn lắng nghe phản hồi từ cộng đồng để cải thiện dịch vụ mỗi ngày.</p>
+            </div>
+
+            <div class="section">
+                <h2>📞 Liên Hệ Với Chúng Tôi</h2>
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <div class="label">Email hỗ trợ</div>
+                        <div class="value">jenyao.ttyt@gmail.com</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="label">Email hợp tác</div>
+                        <div class="value">jenyao.ttyt@gmail.com</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="label">Website</div>
+                        <div class="value">https://vuvumiu.uk</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="label">Địa chỉ</div>
+                        <div class="value">Việt Nam</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="back-home">
+            <a href="/">← Quay lại trang chủ</a>
+        </div>
+    </main>
+</body>
+
+</html>

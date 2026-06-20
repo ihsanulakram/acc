@@ -1,0 +1,25 @@
+{
+    "manifest_version": 3,
+    "name": "Shopee Affiliate Bridge",
+    "version": "1.0",
+    "description": "Bridge for converting Shopee links via real browser session",
+    "permissions": [],
+    "host_permissions": [
+        "https://affiliate.shopee.vn/*"
+    ],
+    "content_scripts": [
+        {
+            "matches": [
+                "https://affiliate.shopee.vn/*"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "run_at": "document_end"
+        }
+    ],
+    "icons": {
+        "48": "icon48.png",
+        "128": "icon128.png"
+    }
+}

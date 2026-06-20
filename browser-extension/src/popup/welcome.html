@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>VuVuMiu - Welcome</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #fff5f5, #fff);
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: #333;
+        }
+        .container { max-width: 600px; margin: 0 auto; }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #f83600;
+            margin-bottom: 8px;
+        }
+        .header p { color: #888; }
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+        }
+        .card h2 {
+            font-size: 16px;
+            color: #f83600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .step-num {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #ff6b35, #f83600);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+        .step-content h3 { font-size: 14px; margin-bottom: 4px; }
+        .step-content p { font-size: 13px; color: #666; line-height: 1.5; }
+        .warning {
+            background: #fff3e0;
+            border: 2px solid #ffcc80;
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 20px;
+        }
+        .warning h3 {
+            color: #e65100;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        .warning p { font-size: 12px; color: #5d4037; line-height: 1.5; }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #ff6b35, #f83600);
+            color: white;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            margin-top: 20px;
+            cursor: pointer;
+            border: none;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(248,54,0,0.3); }
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .feature {
+            background: #f8f8f8;
+            border-radius: 10px;
+            padding: 14px;
+            text-align: center;
+        }
+        .feature-icon { font-size: 24px; margin-bottom: 6px; }
+        .feature-label { font-size: 12px; font-weight: 600; color: #333; }
+        .shortcuts { margin-top: 16px; }
+        .shortcut {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 12px;
+        }
+        .shortcut:last-child { border-bottom: none; }
+        .key {
+            background: #eee;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛒 VuVuMiu Affiliate</h1>
+            <p>Browser Extension v1.0.0</p>
+        </div>
+
+        <div class="card">
+            <h2>⚡ Tính năng</h2>
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">🔗</div>
+                    <div class="feature-label">Chuyển Link</div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🔍</div>
+                    <div class="feature-label">Quét Trang</div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">📋</div>
+                    <div class="feature-label">Copy Nhanh</div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">📊</div>
+                    <div class="feature-label">Thống Kê</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📖 Hướng Dẫn Cài Đặt</h2>
+
+            <div class="step">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <h3>Bật Developer Mode</h3>
+                    <p>Mở Chrome/Edge → Settings → Extensions → Bật "Developer mode" góc trên bên phải</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <h3>Load Extension</h3>
+                    <p>Click "Load unpacked" → Chọn thư mục <code>browser-extension/src</code></p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <h3>Đăng Nhập Shopee</h3>
+                    <p>Mở tab mới → Vào <strong>affiliate.shopee.vn</strong> → Đăng nhập tài khoản của bạn</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-num">4</div>
+                <div class="step-content">
+                    <h3>Sử Dụng</h3>
+                    <p>Dán link vào extension → Bấm "Chuyển Ngay" → Copy kết quả!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>⌨️ Phím Tắt</h2>
+            <div class="shortcuts">
+                <div class="shortcut">
+                    <span>Chuyển tất cả link trên trang</span>
+                    <span class="key">Alt + Shift + S</span>
+                </div>
+                <div class="shortcut">
+                    <span>Bật/tắt bảng điều khiển</span>
+                    <span class="key">Alt + Shift + P</span>
+                </div>
+                <div class="shortcut">
+                    <span>Chuyển nhanh trong trang</span>
+                    <span class="key">Alt + Shift + L</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="warning">
+            <h3>⚠️ Lưu ý quan trọng</h3>
+            <p>
+                • Extension cần trang <strong>affiliate.shopee.vn</strong> đang mở và đăng nhập<br>
+                • Nếu bị captcha → đăng nhập lại trên trình duyệt thật, sau đó reload extension<br>
+                • Để tab affiliate luôn mở khi sử dụng để tránh session hết hạn<br>
+                • Không nên chuyển quá 100 links/lần để tránh bị limit
+            </p>
+        </div>
+
+        <button class="btn" onclick="window.close()">
+            🚀 Bắt Đầu Sử Dụng
+        </button>
+    </div>
+</body>
+</html>

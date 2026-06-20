@@ -1,0 +1,28 @@
+# Allow access
+Require all granted
+
+# ============================================
+# CORS Headers - Handle preflight properly
+# ============================================
+
+<IfModule mod_headers.c>
+    # Always set CORS headers
+    Header always set Access-Control-Allow-Origin "*"
+    Header always set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+    Header always set Access-Control-Allow-Headers "Content-Type, Authorization, X-Requested-With, csrf-token"
+    Header always set Access-Control-Max-Age "3600"
+</IfModule>
+
+# Handle OPTIONS preflight - Return 204 No Content immediately
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # If this is an OPTIONS request, stop processing and return 204
+    RewriteCond %{REQUEST_METHOD} OPTIONS
+    RewriteRule .* - [R=204,L]
+    
+    # Clean URL: /chuyen-link -> chuyen-link.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^chuyen-link$ chuyen-link.php [L,QSA]
+</IfModule>

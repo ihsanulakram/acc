@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Công cụ chuyển link Shopee Tự động</title>
+    <style>
+        body {
+            font-family: -apple-system, sans-serif;
+            background: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #ee4d2d;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            border-color: #ee4d2d;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #ee4d2d;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            background: #ccc;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            font-size: 14px;
+            word-break: break-all;
+            display: none;
+        }
+
+        .success {
+            color: #00bfa5;
+            border: 1px solid #00bfa5;
+        }
+
+        .error {
+            color: #ff3b30;
+            border: 1px solid #ff3b30;
+        }
+
+        .loading {
+            color: #666;
+            font-style: italic;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>🔥 Chuyển Link Shopee</h1>
+        <p style="color:#666; margin-bottom:20px;">Nhập link sản phẩm Shopee của bạn vào dưới đây:</p>
+
+        <input type="text" id="urlInput" placeholder="https://shopee.vn/product/..." />
+        <button id="convertBtn">CHUYỂN ĐỔI NGAY</button>
+
+        <div id="resultBox" class="result"></div>
+    </div>
+
+    <script>
+        const API_URL = 'shopee_api/worker_api.php'; // Adjust path if needed
+
+        document.getElementById('convertBtn').onclick = async () => {
+            const btn = document.getElementById('convertBtn');
+            const input = document.getElementById('urlInput');
+            const box = document.getElementById('resultBox');
+
+            const url = input.value.trim();
+            if (!url) return alert('Vui lòng nhập link!');
+
+            // UI Reset
+            btn.disabled = true;
+            btn.textContent = 'Đang gửi yêu cầu...';
+            box.style.display = 'block';
+            box.className = 'result loading';
+            box.textContent = '⏳ Đang chờ hệ thống xử lý...';
+
+            try {
+                // 1. Submit Job
+                const res = await fetch(`${API_URL}?action=add_task`, {
+                    method: 'POST',
+                    body: JSON.stringify({ link: url })
+                });
+                const data = await res.json();
+
+                if (!data.success) throw new Error(data.error);
+                const taskId = data.task_id;
+
+                // 2. Poll for Result (Max 30 seconds)
+                let attempts = 0;
+                const poll = setInterval(async () => {
+                    attempts++;
+                    if (attempts > 15) { // 30s timeout
+                        clearInterval(poll);
+                        showError('Hệ thống đang bận. Vui lòng thử lại sau!');
+                        return;
+                    }
+
+                    try {
+                        const check = await fetch(`${API_URL}?action=check_status`, {
+                            method: 'POST',
+                            body: JSON.stringify({ task_id: taskId })
+                        });
+                        const job = (await check.json()).task;
+
+                        if (job.status === 'completed') {
+                            clearInterval(poll);
+                            showSuccess(job.short_link);
+                        } else if (job.status === 'error') {
+                            clearInterval(poll);
+                            showError(job.error_msg || 'Lỗi không xác định');
+                        }
+                    } catch (e) { }
+
+                }, 2000);
+
+            } catch (e) {
+                showError(e.message);
+            }
+        };
+
+        function showSuccess(link) {
+            const box = document.getElementById('resultBox');
+            const btn = document.getElementById('convertBtn');
+            box.className = 'result success';
+            box.innerHTML = `✅ Link của bạn:<br><b style="font-size:16px;">${link}</b><br><a href="#" onclick="navigator.clipboard.writeText('${link}');alert('Đã copy!');return false;">[Copy]</a>`;
+            btn.disabled = false;
+            btn.textContent = 'CHUYỂN ĐỔI TIẾP';
+        }
+
+        function showError(msg) {
+            const box = document.getElementById('resultBox');
+            const btn = document.getElementById('convertBtn');
+            box.className = 'result error';
+            box.textContent = '❌ Lỗi: ' + msg;
+            btn.disabled = false;
+            btn.textContent = 'THỬ LẠI';
+        }
+    </script>
+
+</body>
+
+</html>

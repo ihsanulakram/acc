@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Hướng Dẫn Export Cookies Đúng Cách</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #1a1a2e;
+            color: #eee;
+        }
+
+        .card {
+            background: #16213e;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #ee4d2d;
+            text-align: center;
+        }
+
+        h2 {
+            color: #00ff88;
+            border-bottom: 2px solid #00ff88;
+            padding-bottom: 10px;
+        }
+
+        .step {
+            background: #0f3460;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 4px solid #ee4d2d;
+        }
+
+        .step-number {
+            background: #ee4d2d;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 50%;
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 18px;
+        }
+
+        img {
+            max-width: 100%;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 2px solid #444;
+        }
+
+        .warning {
+            background: #4a1a1a;
+            border-left: 4px solid #ff4444;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+
+        .success {
+            background: #1a4a1a;
+            border-left: 4px solid #00ff88;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+
+        code {
+            background: #333;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-family: monospace;
+        }
+
+        a {
+            color: #4fc3f7;
+        }
+
+        textarea {
+            width: 100%;
+            height: 200px;
+            background: #0a0a1a;
+            color: #0f0;
+            border: 2px solid #333;
+            border-radius: 10px;
+            padding: 15px;
+            font-family: monospace;
+            font-size: 12px;
+        }
+
+        .btn {
+            background: #ee4d2d;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px 5px;
+            text-decoration: none;
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🍪 Export Cookies Shopee Affiliate (Đúng Cách)</h1>
+
+    <div class="card">
+        <div class="warning">
+            <strong>⚠️ VẤN ĐỀ:</strong> Cách export bằng Console không lấy được cookies <code>HttpOnly</code> (cookies
+            quan trọng nhất cho đăng nhập). Do đó VPS không thể đăng nhập!
+        </div>
+
+        <div class="success">
+            <strong>✅ GIẢI PHÁP:</strong> Dùng extension <strong>EditThisCookie</strong> để export TOÀN BỘ cookies (bao
+            gồm HttpOnly).
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Bước 1: Cài Extension EditThisCookie</h2>
+        <div class="step">
+            <span class="step-number">1</span>
+            <strong>Mở Chrome và cài extension này:</strong>
+            <br><br>
+            <a href="https://chrome.google.com/webstore/detail/editthiscookie/fngmhnnpilhplaeedifhccceomclgfbg"
+                target="_blank" class="btn">📥 Cài EditThisCookie</a>
+            <br><br>
+            <small>(Hoặc search "EditThisCookie" trên Chrome Web Store)</small>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Bước 2: Đăng nhập Shopee Affiliate</h2>
+        <div class="step">
+            <span class="step-number">2</span>
+            Mở tab mới, vào <a href="https://affiliate.shopee.vn/" target="_blank">affiliate.shopee.vn</a> và
+            <strong>đăng nhập bình thường</strong>.
+            <br><br>
+            Đảm bảo bạn đã vào được trang chính (thấy avatar/tên tài khoản).
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Bước 3: Export Cookies</h2>
+        <div class="step">
+            <span class="step-number">3</span>
+            Khi đang ở trang <code>affiliate.shopee.vn</code>, click vào <strong>icon EditThisCookie</strong> (hình bánh
+            quy) trên thanh công cụ Chrome.
+            <br><br>
+            Tìm và click nút <strong>"Export"</strong> (biểu tượng mũi tên xuống hoặc chữ Export).
+            <br><br>
+            Cookies sẽ được copy vào clipboard!
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Bước 4: Tạo file session.json</h2>
+        <div class="step">
+            <span class="step-number">4</span>
+            Dán cookies vào ô bên dưới, rồi nhấn nút <strong>"Tạo session.json"</strong>:
+            <br><br>
+            <textarea id="cookiesInput" placeholder="Paste cookies từ EditThisCookie vào đây..."></textarea>
+            <br>
+            <button class="btn" onclick="createSession()">📁 Tạo session.json</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Bước 5: Upload lên VPS</h2>
+        <div class="step">
+            <span class="step-number">5</span>
+            <ol>
+                <li>Copy file <code>session.json</code> vừa tải về vào thư mục <code>shopee-hunter/vps-worker/</code>
+                </li>
+                <li>Chạy <code>upload_to_vps.bat</code></li>
+                <li>Trên VPS gõ: <code>pm2 restart shopee-worker</code></li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        function createSession() {
+            const input = document.getElementById('cookiesInput').value.trim();
+            if (!input) {
+                alert('Vui lòng paste cookies vào!');
+                return;
+            }
+
+            try {
+                // EditThisCookie exports as array
+                let cookies = JSON.parse(input);
+
+                // Convert EditThisCookie format to Puppeteer format
+                const puppeteerCookies = cookies.map(c => ({
+                    name: c.name,
+                    value: c.value,
+                    domain: c.domain,
+                    path: c.path || '/',
+                    expires: c.expirationDate || -1,
+                    httpOnly: c.httpOnly || false,
+                    secure: c.secure || false,
+                    sameSite: c.sameSite || 'Lax'
+                }));
+
+                const sessionData = {
+                    cookies: puppeteerCookies,
+                    userAgent: navigator.userAgent,
+                    savedAt: new Date().toISOString(),
+                    source: 'EditThisCookie'
+                };
+
+                const blob = new Blob([JSON.stringify(sessionData, null, 2)], { type: 'application/json' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = 'session.json';
+                a.click();
+
+                alert('✅ Đã tải file session.json!\n\nCopy vào thư mục vps-worker rồi upload lên VPS.');
+            } catch (e) {
+                alert('❌ Lỗi parse cookies!\n\n' + e.message + '\n\nĐảm bảo bạn đã copy đúng từ EditThisCookie.');
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Queue Trực Tiếp</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .box {
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #ee4d2d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        #result {
+            background: #f5f5f5;
+            padding: 10px;
+            white-space: pre-wrap;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <h3>🔥 Debug Queue Trực Tiếp</h3>
+        <p>Nhập link Shopee để test xem có đẩy được vào queue không:</p>
+
+        <input type="text" id="linkInput" value="https://shopee.vn/test-link-debug-123"
+            placeholder="Nhập link Shopee...">
+
+        <button onclick="testQueue()">🚀 Đẩy vào Queue</button>
+        <button onclick="checkQueue()">🔍 Xem Queue hiện tại</button>
+
+        <div id="result">Kết quả sẽ hiện ở đây...</div>
+    </div>
+
+    <script>
+        const API_BASE = '/shopee_api'; // Đường dẫn tương đối
+
+        async function testQueue() {
+            const link = document.getElementById('linkInput').value;
+            const resDiv = document.getElementById('result');
+            resDiv.innerHTML = '⏳ Đang gửi request...';
+
+            try {
+                // Gọi thẳng vào force_queue.php
+                const response = await fetch(`${API_BASE}/force_queue.php`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ links: [link] })
+                });
+
+                const data = await response.json();
+                resDiv.innerHTML = '✅ KẾT QUẢ ADD:\n' + JSON.stringify(data, null, 2);
+
+                if (data.status === 'queued') {
+                    resDiv.innerHTML += '\n\n🎉 THÀNH CÔNG! Link đã vào queue.';
+                }
+
+            } catch (err) {
+                resDiv.innerHTML = '❌ LỖI GỌI API:\n' + err.message;
+            }
+        }
+
+        async function checkQueue() {
+            const resDiv = document.getElementById('result');
+            resDiv.innerHTML = '⏳ Đang tải queue...';
+            try {
+                const response = await fetch(`${API_BASE}/debug_queue.php`);
+                const data = await response.json();
+                resDiv.innerHTML = '📋 DANH SÁCH QUEUE:\n' + JSON.stringify(data, null, 2);
+            } catch (err) {
+                resDiv.innerHTML = '❌ LỖI CHECK QUEUE:\n' + err.message;
+            }
+        }
+    </script>
+</body>
+
+</html>

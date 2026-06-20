@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Shopee Hyper Worker Auto",
+  "version": "1.0",
+  "description": "Auto inject Shopee Worker on Affiliate pages",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "*://affiliate.shopee.vn/*",
+    "*://vuvumiu.uk/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://affiliate.shopee.vn/*"
+      ],
+      "js": [
+        "worker.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

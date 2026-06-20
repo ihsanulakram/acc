@@ -1,0 +1,580 @@
+@import "tailwindcss";
+
+/* ===== 🎀 DRAMATIC KAWAII DESIGN SYSTEM 🎀 ===== */
+:root {
+    /* Pastel Kawaii Palette */
+    --kawaii-bg: #FFF0F5;
+    --kawaii-pink: #FF69B4;
+    --kawaii-light-pink: #FFB6C1;
+    --kawaii-lavender: #E6E6FA;
+    --kawaii-mint: #98FF98;
+    --kawaii-peach: #FFDAB9;
+    --kawaii-cream: #FFFAF0;
+    --kawaii-coral: #FF7F7F;
+    --kawaii-yellow: #FFFACD;
+    --kawaii-purple: #DDA0DD;
+    --kawaii-blue: #B0E0E6;
+
+    /* Keep existing colors for backwards compatibility */
+    --color-cream: #FFF0F5;
+    --color-sage: #98FF98;
+    --color-coral: #FF7F7F;
+    --color-coral-light: #FFB6C1;
+    --color-fire: #FF69B4;
+    --color-green-btn: #98FF98;
+    --color-orange-btn: #FFDAB9;
+    --color-text-dark: #4A4A4A;
+    --color-sidebar-bg: #FFF0F5;
+}
+
+body {
+    background: linear-gradient(180deg, #FFF0F5 0%, #FFE4EC 50%, #FFF8DC 100%);
+    background-attachment: fixed;
+    color: var(--color-text-dark);
+    font-family: 'Quicksand', 'Nunito', sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* ===== CUTE FLOATING DECORATIONS (Desktop only) ===== */
+body::before {
+    content: '';
+    display: none;
+}
+
+@media (min-width: 768px) {
+    body::before {
+        content: '💖 ✨ 🌸 💕 ⭐ 🎀 💗 ✿';
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 50px;
+        font-size: 20px;
+        letter-spacing: 40px;
+        text-align: center;
+        opacity: 0.15;
+        pointer-events: none;
+        z-index: 0;
+        animation: floatDecorations 10s linear infinite;
+    }
+}
+
+@keyframes floatDecorations {
+    0% {
+        transform: translateX(-50px);
+    }
+
+    100% {
+        transform: translateX(50px);
+    }
+}
+
+/* ===== KAWAII SCROLLBAR ===== */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: linear-gradient(180deg, #FFE4EC, #FFF0F5);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #FF69B4, #FFB6C1);
+    border-radius: 10px;
+    border: 2px solid #FFF0F5;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #FF1493, #FF69B4);
+}
+
+/* ===== 🃏 KAWAII PRODUCT CARDS 🃏 ===== */
+.card-kawaii {
+    background: linear-gradient(145deg, #FFFFFF 0%, #FFF8FA 100%);
+    border-radius: 24px;
+    border: 4px solid #FFD4E5;
+    box-shadow:
+        0 10px 30px rgba(255, 105, 180, 0.15),
+        0 5px 0 #FFB6C1,
+        inset 0 -2px 10px rgba(255, 182, 193, 0.1);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    overflow: hidden;
+    position: relative;
+}
+
+.card-kawaii::before {
+    content: '✨';
+    position: absolute;
+    top: -5px;
+    right: 10px;
+    font-size: 16px;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.card-kawaii:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 15px 40px rgba(255, 105, 180, 0.2),
+        0 6px 0 #FFB6C1,
+        inset 0 -2px 10px rgba(255, 182, 193, 0.2);
+    border-color: #FF69B4;
+}
+
+/* Disable hover effects on mobile/touch devices */
+@media (max-width: 767px) {
+    .card-kawaii:hover {
+        transform: none;
+        box-shadow:
+            0 8px 25px rgba(255, 182, 193, 0.2),
+            0 4px 0 #FFD4E5;
+    }
+
+    .card-kawaii:hover::before {
+        opacity: 0;
+    }
+
+    .card-kawaii:hover img {
+        transform: none;
+    }
+}
+
+.card-kawaii:hover::before {
+    opacity: 1;
+    top: 5px;
+    animation: sparkle 0.6s ease infinite;
+}
+
+/* Card Image Hover */
+.card-kawaii img {
+    transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.card-kawaii:hover img {
+    transform: scale(1.05);
+}
+
+/* ===== 🏷️ BADGES ===== */
+.badge-discount {
+    background: linear-gradient(135deg, #FF1493 0%, #FF69B4 100%);
+    color: white;
+    font-weight: 800;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    box-shadow: 0 3px 10px rgba(255, 20, 147, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge-sale {
+    background: linear-gradient(135deg, #FF6B6B 0%, #FF8E8E 100%);
+    color: white;
+    font-weight: 800;
+    padding: 8px 16px;
+    border-radius: 25px;
+    font-size: 10px;
+    text-transform: uppercase;
+    box-shadow: 0 4px 0 #E75480, 0 6px 15px rgba(255, 107, 107, 0.3);
+    letter-spacing: 1px;
+}
+
+/* ===== 💰 PRICE ===== */
+.price-kawaii {
+    color: #FF1493;
+    font-weight: 900;
+    text-shadow: 0 2px 4px rgba(255, 20, 147, 0.2);
+}
+
+.price-old {
+    color: #BDBDBD;
+    text-decoration: line-through;
+    font-size: 0.85em;
+}
+
+/* ===== 🔘 KAWAII BUTTONS ===== */
+.btn-kawaii {
+    border-radius: 25px;
+    font-weight: 800;
+    padding: 12px 24px;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-kawaii::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.btn-kawaii:hover::before {
+    left: 100%;
+}
+
+.btn-kawaii:active {
+    transform: translateY(3px) scale(0.98);
+}
+
+.btn-pink {
+    background: linear-gradient(135deg, #FF69B4 0%, #FF1493 100%);
+    color: white;
+    box-shadow: 0 5px 0 #C71585, 0 8px 20px rgba(255, 20, 147, 0.4);
+}
+
+.btn-pink:hover {
+    box-shadow: 0 7px 0 #C71585, 0 12px 30px rgba(255, 20, 147, 0.5);
+    transform: translateY(-2px);
+}
+
+.btn-mint {
+    background: linear-gradient(135deg, #98FF98 0%, #7CFC00 100%);
+    color: #2E7D32;
+    box-shadow: 0 5px 0 #4CAF50, 0 8px 20px rgba(76, 175, 80, 0.3);
+}
+
+.btn-lavender {
+    background: linear-gradient(135deg, #DDA0DD 0%, #BA55D3 100%);
+    color: white;
+    box-shadow: 0 5px 0 #8B008B, 0 8px 20px rgba(186, 85, 211, 0.3);
+}
+
+.btn-peach {
+    background: linear-gradient(135deg, #FFDAB9 0%, #FFA07A 100%);
+    color: #8B4513;
+    box-shadow: 0 5px 0 #CD853F, 0 8px 20px rgba(255, 160, 122, 0.3);
+}
+
+/* ===== 📝 KAWAII INPUTS ===== */
+.input-cute {
+    background: rgba(255, 255, 255, 0.95);
+    border: 3px solid #FFD4E5;
+    border-radius: 20px;
+    padding: 14px 18px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 3px 6px rgba(255, 105, 180, 0.08);
+}
+
+.input-cute:focus {
+    outline: none;
+    border-color: #FF69B4;
+    box-shadow: 0 0 0 5px rgba(255, 105, 180, 0.15), inset 0 3px 6px rgba(255, 105, 180, 0.1);
+    transform: scale(1.01);
+}
+
+.input-cute::placeholder {
+    color: #DDA0DD;
+}
+
+/* ===== 🏠 HEADER ===== */
+.header-kawaii-main {
+    background: linear-gradient(135deg, #FFB6C1 0%, #FF69B4 50%, #DDA0DD 100%);
+    border-bottom: 5px solid #FF69B4;
+    position: relative;
+}
+
+.header-kawaii-main::after {
+    content: '💖 ✨ 🌸';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 14px;
+    letter-spacing: 10px;
+    opacity: 0.6;
+}
+
+/* ===== 📜 SIDEBAR ===== */
+.sidebar-kawaii {
+    background: linear-gradient(180deg, #FFF0F5 0%, #FFE4EC 50%, #FFF8FA 100%);
+    border-right: 5px solid #FFD4E5;
+    position: relative;
+}
+
+.sidebar-kawaii::before {
+    content: '🎀';
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 20px;
+    opacity: 0.5;
+    animation: wiggle 2s ease-in-out infinite;
+}
+
+/* ===== BUBBLE STYLES ===== */
+.bubble-lavender {
+    background: linear-gradient(135deg, #DDA0DD 0%, #BA55D3 50%, #9932CC 100%);
+    border: 5px solid #E6E6FA;
+    box-shadow: 0 5px 30px rgba(186, 85, 211, 0.5), 0 10px 50px rgba(153, 50, 204, 0.3), inset 0 2px 5px rgba(255, 255, 255, 0.5);
+}
+
+.bubble-close {
+    background: linear-gradient(135deg, #FF6B6B 0%, #FF1493 100%);
+    border: 4px solid #FFB6C1;
+    box-shadow: 0 5px 25px rgba(255, 20, 147, 0.5);
+}
+
+.popup-kawaii {
+    background: linear-gradient(180deg, #FFFACD 0%, #FFE4EC 50%, #E6E6FA 100%);
+    box-shadow: 0 15px 60px rgba(255, 105, 180, 0.3), 0 8px 30px rgba(0, 0, 0, 0.1);
+    border: 3px solid #FFD4E5;
+}
+
+.header-kawaii {
+    background: linear-gradient(135deg, #DDA0DD 0%, #FF69B4 50%, #FFB6C1 100%);
+    border-radius: 28px 28px 50% 50% / 28px 28px 25% 25%;
+}
+
+.btn-purple {
+    background: linear-gradient(135deg, #BA55D3 0%, #9932CC 50%, #8B008B 100%);
+    box-shadow: 0 5px 0 #4B0082, 0 8px 25px rgba(139, 0, 139, 0.4);
+    border: 3px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-green {
+    background: linear-gradient(135deg, #98FF98 0%, #7CFC00 100%);
+    box-shadow: 0 4px 0 #228B22;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    color: #2E7D32;
+}
+
+.input-kawaii {
+    background: rgba(255, 255, 255, 0.95);
+    border: 4px solid #FFD4E5;
+    box-shadow: inset 0 3px 8px rgba(255, 105, 180, 0.1);
+}
+
+.input-kawaii:focus {
+    border-color: #FF69B4;
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(255, 105, 180, 0.2);
+}
+
+.output-kawaii {
+    background: linear-gradient(135deg, rgba(152, 255, 152, 0.5), rgba(124, 252, 0, 0.3));
+    border: 4px solid #98FF98;
+    color: #2E7D32;
+}
+
+/* Status Messages */
+.status-success {
+    background: linear-gradient(135deg, rgba(152, 255, 152, 0.7), rgba(124, 252, 0, 0.5));
+    border: 3px solid #7CFC00;
+    color: #228B22;
+}
+
+.status-error {
+    background: linear-gradient(135deg, rgba(255, 182, 193, 0.7), rgba(255, 105, 180, 0.5));
+    border: 3px solid #FF69B4;
+    color: #C71585;
+}
+
+.status-info {
+    background: linear-gradient(135deg, rgba(221, 160, 221, 0.7), rgba(186, 85, 211, 0.5));
+    border: 3px solid #BA55D3;
+    color: #8B008B;
+}
+
+/* ===== 🎭 CUTE ANIMATIONS ===== */
+.float-heart {
+    animation: floatUp 3s ease-in-out infinite;
+}
+
+@keyframes floatUp {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-8px) rotate(5deg);
+    }
+}
+
+.bounce-kawaii {
+    animation: bounceKawaii 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes bounceKawaii {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.sparkle {
+    animation: sparkle 1s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+
+    50% {
+        opacity: 0.5;
+        transform: scale(1.2) rotate(10deg);
+    }
+}
+
+.wiggle {
+    animation: wiggle 2s ease-in-out infinite;
+}
+
+@keyframes wiggle {
+
+    0%,
+    100% {
+        transform: rotate(-3deg);
+    }
+
+    50% {
+        transform: rotate(3deg);
+    }
+}
+
+.pulse-pink {
+    animation: pulsePink 2s ease-in-out infinite;
+}
+
+@keyframes pulsePink {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 105, 180, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 0 15px rgba(255, 105, 180, 0);
+    }
+}
+
+/* ===== UTILITY CLASSES ===== */
+.kawaii-shadow {
+    box-shadow: 0 5px 0 rgba(255, 105, 180, 0.3);
+}
+
+.kawaii-shadow-pink {
+    box-shadow: 0 5px 20px rgba(255, 105, 180, 0.4);
+}
+
+.kawaii-shadow-purple {
+    box-shadow: 0 5px 20px rgba(186, 85, 211, 0.4);
+}
+
+.kawaii-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 rgba(255, 105, 180, 0.3);
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Hide number input spinner arrows */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+/* ===== RESPONSIVE GRID ===== */
+.grid-kawaii {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+@media (min-width: 640px) {
+    .grid-kawaii {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .grid-kawaii {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 28px;
+    }
+}
+
+@media (min-width: 1280px) {
+    .grid-kawaii {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
+
+/* ===== CUTE DECORATIVE ELEMENTS ===== */
+.kawaii-hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.kawaii-star {
+    position: absolute;
+    font-size: 20px;
+    opacity: 0.3;
+    animation: twinkle 3s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+
+    0%,
+    100% {
+        opacity: 0.2;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.5;
+        transform: scale(1.3);
+    }
+}

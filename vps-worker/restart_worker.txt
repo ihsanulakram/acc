@@ -1,0 +1,5 @@
+open root:Shopee@2026@103.232.121.96
+cd /root/shopee-worker
+call /usr/local/lib/node_modules/pm2/bin/pm2 restart shopee-worker
+call /usr/local/lib/node_modules/pm2/bin/pm2 logs --lines 30
+exit

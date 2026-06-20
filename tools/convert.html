@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chuyển Link Affiliate Shopee | VuVuMiu</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛒</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #FFF8E1 0%, #FFECB3 50%, #FFE0B2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: #E65100;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header p {
+            color: #8D6E63;
+            font-size: 1.1rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            border: 2px solid #FFE0B2;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #FFF3E0;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            color: #E65100;
+            font-weight: bold;
+        }
+
+        .toggle-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .toggle-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            background: #FFF3E0;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border: 1px solid #FFE0B2;
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #3E2723;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 40px;
+            height: 20px;
+            background: #ccc;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+
+        .toggle-switch.active {
+            background: #FF5722;
+        }
+
+        .toggle-switch.active.green {
+            background: #4CAF50;
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 16px;
+            height: 16px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .toggle-switch.active::after {
+            left: 22px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 15px;
+            border: 2px solid #FFE0B2;
+            border-radius: 12px;
+            font-size: 14px;
+            resize: vertical;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #FF5722;
+        }
+
+        .btn-convert {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #FF8A65, #FF5722);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border-bottom: 4px solid #E64A19;
+        }
+
+        .btn-convert:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 87, 34, 0.4);
+        }
+
+        .btn-convert:active {
+            transform: translateY(0);
+            border-bottom-width: 2px;
+        }
+
+        .btn-convert:disabled {
+            background: #ccc;
+            border-color: #999;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .result-box {
+            background: #E8F5E9;
+            border: 2px solid #A5D6A7;
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .result-box.show {
+            display: block;
+        }
+
+        .result-box.error {
+            background: #FFEBEE;
+            border-color: #EF9A9A;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .result-title {
+            font-weight: bold;
+            color: #2E7D32;
+        }
+
+        .result-box.error .result-title {
+            color: #C62828;
+        }
+
+        .btn-copy {
+            padding: 8px 16px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .btn-copy:hover {
+            background: #388E3C;
+        }
+
+        .result-text {
+            white-space: pre-wrap;
+            word-break: break-all;
+            font-size: 14px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .footer-editor {
+            background: #E8F5E9;
+            border: 1px solid #A5D6A7;
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .footer-editor.show {
+            display: block;
+        }
+
+        .footer-editor label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #2E7D32;
+            margin-bottom: 8px;
+        }
+
+        .footer-editor textarea {
+            min-height: 80px;
+            border-color: #A5D6A7;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #333;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: bold;
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 9999;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .status-box {
+            background: #FFF3E0;
+            border: 1px solid #FFE0B2;
+            border-radius: 10px;
+            padding: 12px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .status-box.show {
+            display: block;
+        }
+
+        .status-text {
+            color: #E65100;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 3px solid #FFE0B2;
+            border-top-color: #FF5722;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .stats {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .stat-success {
+            background: #C8E6C9;
+            color: #2E7D32;
+        }
+
+        .stat-error {
+            background: #FFCDD2;
+            color: #C62828;
+        }
+
+        .stat-skip {
+            background: #FFF9C4;
+            color: #F57F17;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .toggle-group {
+                flex-direction: column;
+            }
+
+            .card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛒 Chuyển Link Affiliate</h1>
+            <p>Paste link Shopee → Nhận link tiếp thị liên kết ngay!</p>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="card-title">📝 Link cần chuyển</span>
+                <div class="toggle-group">
+                    <label class="toggle-label" onclick="toggleWrap()">
+                        <div id="wrapToggle" class="toggle-switch active"></div>
+                        <span id="wrapLabel">🔗 Bọc Domain</span>
+                    </label>
+                    <label class="toggle-label" onclick="toggleFooter()">
+                        <div id="footerToggle" class="toggle-switch active green"></div>
+                        <span id="footerLabel">📝 Thêm Footer</span>
+                    </label>
+                </div>
+            </div>
+
+            <textarea id="inputText" placeholder="Dán link hoặc nội dung có chứa link Shopee vào đây...
+
+Ví dụ:
+Mua ngay sản phẩm này: https://shopee.vn/product/123/456
+Hoặc link rút gọn: https://shp.ee/abc123"></textarea>
+
+            <div id="footerEditor" class="footer-editor show">
+                <label>📝 Nội dung thêm vào cuối:</label>
+                <textarea id="footerText" placeholder="Link group, thông tin liên hệ...">
+Nhóm tele cập nhật mã nhanh nhất: https://t.me/vuvumiu
+Nhóm zalo nhanh 2: https://zalo.me/g/lolwtt855</textarea>
+            </div>
+
+            <button id="btnConvert" class="btn-convert" onclick="convertLinks()">
+                ⚡ Chuyển Link Ngay
+            </button>
+
+            <div id="statusBox" class="status-box">
+                <div class="status-text">
+                    <div class="spinner"></div>
+                    <span id="statusText">Đang xử lý...</span>
+                </div>
+                <div id="statsBox" class="stats"></div>
+            </div>
+        </div>
+
+        <div id="resultBox" class="card result-box">
+            <div class="result-header">
+                <span class="result-title" id="resultTitle">✅ Kết quả</span>
+                <button class="btn-copy" onclick="copyResult()">📋 Copy</button>
+            </div>
+            <div id="resultText" class="result-text"></div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // Config
+        const API_BASE = window.location.origin + '/shopee_api';
+
+        // State
+        let wrapLinks = true;
+        let appendFooter = true;
+
+        // Toggle functions
+        function toggleWrap() {
+            wrapLinks = !wrapLinks;
+            document.getElementById('wrapToggle').classList.toggle('active', wrapLinks);
+            document.getElementById('wrapLabel').textContent = wrapLinks ? '🔗 Bọc Domain' : '📤 Link Gốc';
+        }
+
+        function toggleFooter() {
+            appendFooter = !appendFooter;
+            document.getElementById('footerToggle').classList.toggle('active', appendFooter);
+            document.getElementById('footerLabel').textContent = appendFooter ? '📝 Thêm Footer' : '📝 Không Footer';
+            document.getElementById('footerEditor').classList.toggle('show', appendFooter);
+        }
+
+        function showToast(msg, duration = 3000) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), duration);
+        }
+
+        function setStatus(show, text = '') {
+            const box = document.getElementById('statusBox');
+            const textEl = document.getElementById('statusText');
+            box.classList.toggle('show', show);
+            textEl.textContent = text;
+        }
+
+        function setStats(success, errors, skipped) {
+            const box = document.getElementById('statsBox');
+            box.innerHTML = '';
+            if (success > 0) box.innerHTML += `<span class="stat-item stat-success">✅ ${success} thành công</span>`;
+            if (errors > 0) box.innerHTML += `<span class="stat-item stat-error">❌ ${errors} lỗi</span>`;
+            if (skipped > 0) box.innerHTML += `<span class="stat-item stat-skip">⚠️ ${skipped} không phải Shopee</span>`;
+        }
+
+        async function convertLinks() {
+            const input = document.getElementById('inputText').value.trim();
+            if (!input) {
+                showToast('⚠️ Vui lòng nhập nội dung!');
+                return;
+            }
+
+            const btn = document.getElementById('btnConvert');
+            btn.disabled = true;
+            btn.textContent = '⏳ Đang xử lý...';
+            setStatus(true, 'Đang gửi link đến server...');
+            document.getElementById('resultBox').classList.remove('show');
+
+            try {
+                // 1. Queue links
+                const queueRes = await fetch(API_BASE + '/force_queue.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        links: input,
+                        wrap_links: wrapLinks
+                    })
+                });
+
+                const queueData = await queueRes.json();
+
+                if (queueData.status === 'no_shopee_links') {
+                    showToast('⚠️ Không tìm thấy link Shopee nào!');
+                    setStatus(false);
+                    btn.disabled = false;
+                    btn.textContent = '⚡ Chuyển Link Ngay';
+                    return;
+                }
+
+                const queueIds = queueData.queue_ids || [];
+                const skippedLinks = queueData.skipped_links || [];
+
+                if (queueIds.length === 0) {
+                    showToast('⚠️ Không có link Shopee trong hàng đợi!');
+                    setStatus(false);
+                    btn.disabled = false;
+                    btn.textContent = '⚡ Chuyển Link Ngay';
+                    return;
+                }
+
+                setStatus(true, `Đang chờ Worker xử lý ${queueIds.length} link...`);
+
+                // 2. Poll for results
+                const startTime = Date.now();
+                const timeout = 120000; // 2 minutes
+                let finalMap = {};
+                let errorLinks = [...skippedLinks];
+
+                while (Date.now() - startTime < timeout) {
+                    await new Promise(r => setTimeout(r, 2000));
+
+                    const pollRes = await fetch(API_BASE + '/worker_api.php?action=check_results', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ ids: queueIds })
+                    });
+
+                    const pollData = await pollRes.json();
+                    const results = pollData.results || [];
+
+                    let completed = 0;
+                    let pending = 0;
+
+                    for (const r of results) {
+                        if (r.status === 'completed' && r.short_link) {
+                            finalMap[r.original_link] = r.short_link;
+                            completed++;
+                        } else if (r.status === 'error') {
+                            errorLinks.push({ url: r.original_link, reason: r.error_msg || 'Lỗi' });
+                            completed++;
+                        } else {
+                            pending++;
+                        }
+                    }
+
+                    setStatus(true, `Đã xử lý ${completed}/${queueIds.length} link...`);
+
+                    if (pending === 0) break;
+                }
+
+                // 3. Build result
+                let finalText = input;
+                Object.keys(finalMap).forEach(k => finalText = finalText.replaceAll(k, finalMap[k]));
+
+                // Append footer
+                const footerText = document.getElementById('footerText').value.trim();
+                if (appendFooter && footerText) {
+                    finalText = finalText.trim() + '\n\n' + footerText;
+                }
+
+                // 4. Show result
+                const successCount = Object.keys(finalMap).length;
+                const workerErrors = errorLinks.length - skippedLinks.length;
+
+                setStats(successCount, workerErrors, skippedLinks.length);
+
+                if (successCount > 0) {
+                    document.getElementById('resultBox').classList.remove('error');
+                    document.getElementById('resultTitle').textContent = '✅ Kết quả';
+                    document.getElementById('resultText').textContent = finalText;
+                    document.getElementById('resultBox').classList.add('show');
+
+                    // Auto copy
+                    try {
+                        await navigator.clipboard.writeText(finalText);
+                        showToast('✅ Đã copy kết quả vào clipboard!');
+                    } catch (e) {
+                        showToast('✅ Chuyển link thành công!');
+                    }
+                } else {
+                    document.getElementById('resultBox').classList.add('error');
+                    document.getElementById('resultTitle').textContent = '❌ Lỗi';
+                    document.getElementById('resultText').textContent = 'Không chuyển được link nào.\n\n💡 Hãy đảm bảo:\n1. Worker đang chạy ở affiliate.shopee.vn\n2. Server hosting đang hoạt động';
+                    document.getElementById('resultBox').classList.add('show');
+                    showToast('❌ Không chuyển được link!');
+                }
+
+            } catch (e) {
+                console.error(e);
+                showToast('❌ Lỗi kết nối: ' + e.message);
+                setStatus(false);
+            }
+
+            btn.disabled = false;
+            btn.textContent = '⚡ Chuyển Link Ngay';
+            setStatus(false);
+        }
+
+        function copyResult() {
+            const text = document.getElementById('resultText').textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('📋 Đã copy!');
+            });
+        }
+    </script>
+</body>
+
+</html>

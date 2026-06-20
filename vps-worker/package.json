@@ -1,0 +1,15 @@
+{
+  "name": "shopee-vps-worker",
+  "version": "5.0.0",
+  "description": "Shopee Affiliate Worker v5 - VPS Edition",
+  "main": "worker.js",
+  "scripts": {
+    "start": "node worker.js",
+    "login": "node login_on_vps.js"
+  },
+  "dependencies": {
+    "puppeteer": "^22.0.0",
+    "puppeteer-extra": "^3.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2"
+  }
+}

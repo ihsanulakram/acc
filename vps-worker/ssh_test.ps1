@@ -1,0 +1,2 @@
+$session = New-Object Microsoft.PowerShell.Host.ConsoleSession
+$ssh = Start-Process ssh -ArgumentList "-o StrictHostKeyChecking=no root@103.232.121.96" -NoNewWindow -Wait -PassThru -RedirectStandardInput "c:\Users\ADMIN\Downloads\Tool Flash sale\shopee-hunter\vps-worker\input.txt" -RedirectStandardOutput "c:\Users\ADMIN\Downloads\Tool Flash sale\shopee-hunter\vps-worker\output_ssh.txt" -RedirectStandardError "c:\Users\ADMIN\Downloads\Tool Flash sale\shopee-hunter\vps-worker\error_ssh.txt"

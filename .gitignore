@@ -1,0 +1,25 @@
+# Sensitive data
+**/session.json
+**/cookies.json
+**/input.txt
+**/output.txt
+**/error.txt
+**/upload.txt
+**/remote_cmd.txt
+
+# Build outputs
+**/*.zip
+**/dist/
+**/node_modules/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

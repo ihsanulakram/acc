@@ -1,0 +1,41 @@
+# Enable URL Rewriting
+RewriteEngine On
+
+# =====================================================
+# Short Link Redirect (must be FIRST)
+# Route /CODE to redirect.php for affiliate links
+# =====================================================
+# If not a file, not a directory, not assets folder
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !^/assets/
+RewriteCond %{REQUEST_URI} !^/shopee_api/
+
+# Check if it looks like a short code (alphanumeric, 6-20 chars)
+RewriteCond %{REQUEST_URI} ^/([a-zA-Z0-9]{6,20})$
+RewriteRule ^([a-zA-Z0-9]+)$ /shopee_api/redirect.php?code=$1 [L,QSA]
+
+# =====================================================
+# PHP Extension Removal (for static pages)
+# =====================================================
+# If the request is not a file or directory
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Check if .php file exists and rewrite
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.*)$ $1.php [L]
+
+# Redirect .php URLs to clean URLs (SEO)
+RewriteCond %{THE_REQUEST} /([^.]+)\.php [NC]
+RewriteRule ^ /%1 [R=301,L,NC]
+
+# Strip trailing slash if not a directory
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} (.+)/$
+RewriteRule ^ %1 [R=301,L]
+
+# Handle clean URLs (e.g. /tools -> /tools.php)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.*)$ $1.php [L]

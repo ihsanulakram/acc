@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VuVuMiu - Shopee Affiliate</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 380px;
+            min-height: 500px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(180deg, #fff5f5 0%, #ffffff 100%);
+            color: #333;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6b35, #f83600);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .header p {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .status-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 12px;
+            padding: 8px 16px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .status-dot.online { background: #4caf50; }
+        .status-dot.offline { background: #f44336; }
+
+        .main-content {
+            padding: 16px;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .action-card {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border: 2px solid transparent;
+        }
+
+        .action-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+            border-color: #f83600;
+        }
+
+        .action-card .icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .action-card .label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .action-card .desc {
+            font-size: 10px;
+            color: #888;
+            margin-top: 4px;
+        }
+
+        .section {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #f83600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        .input-group textarea {
+            flex: 1;
+            min-height: 80px;
+            padding: 12px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 12px;
+            resize: none;
+            transition: border-color 0.2s;
+        }
+
+        .input-group textarea:focus {
+            outline: none;
+            border-color: #f83600;
+        }
+
+        .btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff6b35, #f83600);
+            color: white;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(248,54,0,0.3);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #555;
+            padding: 8px 12px;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            text-align: center;
+        }
+
+        .stat-item {
+            background: #f8f8f8;
+            border-radius: 10px;
+            padding: 12px 8px;
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #f83600;
+        }
+
+        .stat-label {
+            font-size: 10px;
+            color: #888;
+            margin-top: 2px;
+        }
+
+        .results-box {
+            margin-top: 12px;
+            max-height: 150px;
+            overflow-y: auto;
+            background: #f8f8f8;
+            border-radius: 10px;
+            padding: 10px;
+            font-size: 11px;
+        }
+
+        .result-line {
+            padding: 6px 8px;
+            background: white;
+            border-radius: 6px;
+            margin-bottom: 4px;
+            word-break: break-all;
+        }
+
+        .result-line.error {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #eee;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 8px;
+            display: none;
+        }
+
+        .progress-bar.show {
+            display: block;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b35, #f83600);
+            border-radius: 3px;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .progress-text {
+            font-size: 11px;
+            color: #888;
+            text-align: center;
+            margin-top: 4px;
+        }
+
+        .footer {
+            padding: 12px 16px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            color: #888;
+        }
+
+        .footer a {
+            color: #f83600;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .shortcuts {
+            margin-top: 12px;
+        }
+
+        .shortcut-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 11px;
+        }
+
+        .shortcut-item:last-child {
+            border-bottom: none;
+        }
+
+        .shortcut-key {
+            background: #f0f0f0;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🛒 VuVuMiu Affiliate</h1>
+        <p>Chuyển link Shopee siêu nhanh</p>
+        <div class="status-bar">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">Đang kiểm tra...</span>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="quick-actions">
+            <div class="action-card" id="actionConvert">
+                <div class="icon">⚡</div>
+                <div class="label">Chuyển Link</div>
+                <div class="desc">Dán link để chuyển</div>
+            </div>
+            <div class="action-card" id="actionScan">
+                <div class="icon">🔍</div>
+                <div class="label">Quét Trang</div>
+                <div class="desc">Tìm link trên trang</div>
+            </div>
+            <div class="action-card" id="actionOpenAffiliate">
+                <div class="icon">🔗</div>
+                <div class="label">Mở Affiliate</div>
+                <div class="desc">affiliate.shopee.vn</div>
+            </div>
+            <div class="action-card" id="actionOpenTool">
+                <div class="icon">🛠️</div>
+                <div class="label">Tool Online</div>
+                <div class="desc">vuvumiu.uk/chuyen-link</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">📝 Nhập Link Để Chuyển</div>
+            <div class="input-group">
+                <textarea id="linkInput" placeholder="Dán link Shopee vào đây, mỗi link một dòng...
+
+Ví dụ:
+https://shopee.vn/product/123/456
+https://shp.ee/abc123"></textarea>
+            </div>
+            <button class="btn btn-primary" id="btnConvert">
+                ⚡ Chuyển Ngay
+            </button>
+            <div class="progress-bar" id="progressBar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText"></div>
+            <div class="results-box hidden" id="resultsBox"></div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">📊 Thống Kê</div>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-value" id="statTotal">0</div>
+                    <div class="stat-label">Tổng đã chuyển</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="statSuccess">0</div>
+                    <div class="stat-label">Thành công</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="statFailed">0</div>
+                    <div class="stat-label">Thất bại</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section shortcuts">
+            <div class="section-title">⌨️ Phím Tắt</div>
+            <div class="shortcut-item">
+                <span>Chuyển tất cả link trên trang</span>
+                <span class="shortcut-key">Alt + Shift + S</span>
+            </div>
+            <div class="shortcut-item">
+                <span>Bật/tắt bảng điều khiển</span>
+                <span class="shortcut-key">Alt + Shift + P</span>
+            </div>
+            <div class="shortcut-item">
+                <span>Chuyển nhanh (trong trang)</span>
+                <span class="shortcut-key">Alt + Shift + L</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <span>Phiên bản 1.0.0</span>
+        <a href="https://vuvumiu.uk" target="_blank">vuvumiu.uk</a>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
