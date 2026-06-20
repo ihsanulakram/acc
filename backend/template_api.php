@@ -78,14 +78,14 @@ if (!$link) {
     exit;
 }
 
-// 1. Resolve Link (Handle short links, e.g. https://s.shopee.co.id/...)
+// 1. Resolve Link (Handle short links, e.g. https://s.shopee.vn/...)
 $resolvedLink = $link;
 if (needsResolving($link)) {
     $resolvedLink = resolveUrl($link);
 }
 
 // 2. Extract Product Info cleanly
-// Expected format: shopee.co.id/product/SHOP_ID/PRODUCT_ID or shopee.co.id/name-i.SHOP_ID.PRODUCT_ID
+// Expected format: shopee.vn/product/SHOP_ID/PRODUCT_ID or shopee.vn/name-i.SHOP_ID.PRODUCT_ID
 preg_match('/(?:product\/|i\.)(\d+)\/(\d+)/', $resolvedLink, $matches);
 if (!$matches && preg_match('/(?:product\/|i\.)(\d+)\.(\d+)/', $resolvedLink, $matches2)) {
     $matches = $matches2;
@@ -96,7 +96,7 @@ if (!$matches) {
     $cleanLink = strtok($resolvedLink, '?');
 } else {
     // Reconstruct standard Clean URL
-    $cleanLink = "https://shopee.co.id/product/" . $matches[1] . "/" . $matches[2];
+    $cleanLink = "https://shopee.vn/product/" . $matches[1] . "/" . $matches[2];
 }
 
 // 3. Get Template Query Params from DB

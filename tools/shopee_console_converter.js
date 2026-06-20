@@ -2,7 +2,7 @@
  * SHOPEE AFFILIATE CONVERTER - Console Script
  * 
  * Cách sử dụng:
- * 1. Mở https://affiliate.shopee.co.id và đăng nhập
+ * 1. Mở https://affiliate.shopee.vn và đăng nhập
  * 2. Nhấn F12 để mở DevTools → Tab Console
  * 3. Copy toàn bộ code này và paste vào Console
  * 4. Nhấn Enter
@@ -116,7 +116,7 @@
             <button class="close-btn" onclick="document.getElementById('aff-tool').remove()">×</button>
         </div>
         <div class="body">
-            <textarea id="aff-input" placeholder="Dán link Shopee vào đây (mỗi dòng 1 link)&#10;&#10;Ví dụ:&#10;https://shopee.co.id/product/123/456&#10;https://shp.ee/abc123"></textarea>
+            <textarea id="aff-input" placeholder="Dán link Shopee vào đây (mỗi dòng 1 link)&#10;&#10;Ví dụ:&#10;https://shopee.vn/product/123/456&#10;https://shp.ee/abc123"></textarea>
             <button id="aff-convert-btn" class="btn btn-primary">⚡ CHUYỂN ĐỔI LINK</button>
             <div id="aff-status" class="status" style="display:none"></div>
             <div id="aff-result" class="result" style="display:none"></div>
@@ -158,7 +158,7 @@
                 const batch = shopeeLinks.slice(i, i + BATCH_SIZE);
                 const linkParams = batch.map(link => ({ originalLink: link, advancedLinkParams: {} }));
 
-                const response = await fetch('https://affiliate.shopee.co.id/api/v3/gql', {
+                const response = await fetch('https://affiliate.shopee.vn/api/v3/gql', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     credentials: 'include',

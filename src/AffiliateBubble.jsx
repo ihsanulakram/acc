@@ -62,7 +62,7 @@ const AffiliateBubble = () => {
     const getLinks = (t) => {
         // Multiple patterns to catch all Shopee link formats
         const patterns = [
-            // Standard shopee.co.id links (products, vouchers, flash sale, search, shop, etc.)
+            // Standard shopee.vn links (products, vouchers, flash sale, search, shop, etc.)
             /https?:\/\/(?:www\.)?shopee\.vn\/[^\s"'<>)}\]]+/gi,
             // Short links - all formats
             /https?:\/\/s\.shopee\.vn\/[^\s"'<>)}\]]+/gi,
@@ -93,7 +93,7 @@ const AffiliateBubble = () => {
         if (link.includes('/flash_sale') || link.includes('/flash-sale')) return 'flashsale';
         if (link.includes('/shop/') || link.match(/shopee\.vn\/[\w.-]+$/)) return 'shop';
         if (link.includes('/search')) return 'search';
-        if (link.includes('shp.ee/') || link.includes('s.shopee.co.id/') || link.match(/[a-z]{2}\.shp\.ee\//)) return 'shortlink';
+        if (link.includes('shp.ee/') || link.includes('s.shopee.vn/') || link.match(/[a-z]{2}\.shp\.ee\//)) return 'shortlink';
         return 'other';
     };
 

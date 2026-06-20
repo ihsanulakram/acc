@@ -104,9 +104,9 @@ def parse_voucher_data(v):
 # === SCAN GATES ===
 def scan_product_api_v4(shop_id, item_id, cookie=None):
     vouchers = []
-    url = f"https://shopee.co.id/api/v4/item/get?shopid={shop_id}&itemid={item_id}"
+    url = f"https://shopee.vn/api/v4/item/get?shopid={shop_id}&itemid={item_id}"
     print(f"   -> [API] Scanning Product: {url}")
-    headers = {'User-Agent': random.choice(USER_AGENTS), 'Referer': f'https://shopee.co.id/product/{shop_id}/{item_id}'}
+    headers = {'User-Agent': random.choice(USER_AGENTS), 'Referer': f'https://shopee.vn/product/{shop_id}/{item_id}'}
     if cookie: headers['Cookie'] = cookie
     try:
         resp = requests.get(url, headers=headers, timeout=5)
@@ -123,9 +123,9 @@ def scan_product_api_v4(shop_id, item_id, cookie=None):
 
 def scan_shop_api_v4(shop_id, cookie=None):
     vouchers = []
-    url = f"https://shopee.co.id/api/v4/shop/get_voucher_list?shopid={shop_id}"
+    url = f"https://shopee.vn/api/v4/shop/get_voucher_list?shopid={shop_id}"
     print(f"   -> [API] Scanning Shop: {url}")
-    headers = {'User-Agent': random.choice(USER_AGENTS), 'Referer': f'https://shopee.co.id/shop/{shop_id}/voucher'}
+    headers = {'User-Agent': random.choice(USER_AGENTS), 'Referer': f'https://shopee.vn/shop/{shop_id}/voucher'}
     if cookie: headers['Cookie'] = cookie
     try:
         resp = requests.get(url, headers=headers, timeout=5)
@@ -142,7 +142,7 @@ def scan_door_4_visual_shop(shop_id, url, cookie=None):
     vouchers = []
     
     # Construct Voucher Page URL
-    target_url = f"https://shopee.co.id/shop/{shop_id}/voucher"
+    target_url = f"https://shopee.vn/shop/{shop_id}/voucher"
     print(f"   -> [VISUAL] Opening Shop Voucher Page: {target_url}")
     
     driver = None
@@ -156,13 +156,13 @@ def scan_door_4_visual_shop(shop_id, url, cookie=None):
         
         # Inject Cookie
         if cookie:
-            driver.get("https://shopee.co.id")
+            driver.get("https://shopee.vn")
             time.sleep(2)
             try:
                 for part in cookie.split(';'):
                     if '=' in part:
                         n, v = part.strip().split('=', 1)
-                        driver.add_cookie({'name': n, 'value': v, 'domain': '.shopee.co.id'})
+                        driver.add_cookie({'name': n, 'value': v, 'domain': '.shopee.vn'})
             except: pass
             
         driver.get(target_url)
@@ -341,7 +341,7 @@ def convert_affiliate():
             'advancedLinkParams': {}
         })
         
-    url = 'https://affiliate.shopee.co.id/api/v3/gql'
+    url = 'https://affiliate.shopee.vn/api/v3/gql'
     payload = {
         'operationName': 'batchGetCustomLink',
         'query': 'query batchGetCustomLink($linkParams: [CustomLinkParam!], $sourceCaller: SourceCaller){ batchCustomLink(linkParams: $linkParams, sourceCaller: $sourceCaller){ shortLink longLink failCode originalLink } }',

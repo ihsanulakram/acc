@@ -3,11 +3,11 @@
  * Force Queue - Đưa link vào hàng đợi cho Worker xử lý
  * 
  * Shopee Affiliate API chấp nhận TẤT CẢ link Shopee:
- * - shopee.co.id/product-xxx (link đầy đủ)
- * - s.shopee.co.id/xxx (link rút gọn nội bộ)
+ * - shopee.vn/product-xxx (link đầy đủ)
+ * - s.shopee.vn/xxx (link rút gọn nội bộ)
  * - shp.ee/xxx, vn.shp.ee/xxx (short link)
- * - share.shopee.co.id/xxx
- * - affiliate.shopee.co.id/xxx
+ * - share.shopee.vn/xxx
+ * - affiliate.shopee.vn/xxx
  * 
  * → Chỉ cần nhận diện đúng là link Shopee → queue ngay, KHÔNG cần resolve!
  * → Chỉ resolve khi link KHÔNG phải Shopee (bit.ly, nghien.co, etc.)
@@ -51,26 +51,26 @@ $conn->query("ALTER TABLE conversion_queue ADD COLUMN IF NOT EXISTS wrap_links T
 /**
  * Kiểm tra link có phải link Shopee không
  * Shopee Affiliate API chấp nhận TẤT CẢ các dạng link:
- * - shopee.co.id, shopee.co.th, shopee.sg, ...
- * - s.shopee.co.id, s.shopee.co.th
+ * - shopee.vn, shopee.co.th, shopee.sg, ...
+ * - s.shopee.vn, s.shopee.co.th
  * - shp.ee, vn.shp.ee, th.shp.ee
  * - shope.ee
- * - share.shopee.co.id
- * - affiliate.shopee.co.id
+ * - share.shopee.vn
+ * - affiliate.shopee.vn
  */
 function isShopeeLink($url) {
     $patterns = [
-        // Main domains: shopee.co.id, shopee.co.th, shopee.sg, etc.
+        // Main domains: shopee.vn, shopee.co.th, shopee.sg, etc.
         'shopee\.(vn|co\.th|sg|com\.my|co\.id|com\.br|ph|tw|com\.mx|com\.co|cl|com)',
         // Short links: shp.ee, vn.shp.ee
         '([a-z]{2}\.)?shp\.ee',
         // Old short: shope.ee
         'shope\.ee',
-        // Internal short: s.shopee.co.id
+        // Internal short: s.shopee.vn
         's\.shopee\.',
-        // Share: share.shopee.co.id
+        // Share: share.shopee.vn
         'share\.shopee\.',
-        // Affiliate: affiliate.shopee.co.id
+        // Affiliate: affiliate.shopee.vn
         'affiliate\.shopee\.',
     ];
     $combined = '/(' . implode('|', $patterns) . ')/i';

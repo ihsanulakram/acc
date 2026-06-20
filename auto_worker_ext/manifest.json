@@ -8,13 +8,13 @@
     "scripting"
   ],
   "host_permissions": [
-    "*://affiliate.shopee.co.id/*",
+    "*://affiliate.shopee.vn/*",
     "*://vuvumiu.uk/*"
   ],
   "content_scripts": [
     {
       "matches": [
-        "*://affiliate.shopee.co.id/*"
+        "*://affiliate.shopee.vn/*"
       ],
       "js": [
         "worker.js"

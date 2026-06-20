@@ -37,7 +37,7 @@ const CFG = {
     API: 'https://vuvumiu.uk/shopee_api',
 
     // Shopee affiliate
-    SHOPEE_FORM: 'https://affiliate.shopee.co.id/offer/custom_link',
+    SHOPEE_FORM: 'https://affiliate.shopee.vn/offer/custom_link',
     SHOPEE_API: '/api/v3/gql?q=batchCustomLink',
 
     // Queue settings - TỐI ƯU để tránh captcha
@@ -500,7 +500,7 @@ async function callGraphQLApi(urls, csrf) {
                 headers: {
                     'Content-Type': 'application/json',
                     'csrf-token': csrfToken,
-                    'authority': 'affiliate.shopee.co.id',
+                    'authority': 'affiliate.shopee.vn',
                     'method': 'POST',
                     'path': '/api/v3/gql?q=batchCustomLink',
                     'scheme': 'https',
@@ -508,8 +508,8 @@ async function callGraphQLApi(urls, csrf) {
                     'accept-encoding': 'gzip, deflate, br',
                     'accept-language': 'vi-VN,vi;q=0.9,en;q=0.8',
                     'content-type': 'application/json',
-                    'origin': 'https://affiliate.shopee.co.id',
-                    'referer': 'https://affiliate.shopee.co.id/offer/custom_link',
+                    'origin': 'https://affiliate.shopee.vn',
+                    'referer': 'https://affiliate.shopee.vn/offer/custom_link',
                     'sec-ch-ua': '"Chromium";v="124", "Google Chrome";v="124", "Not-A.Brand";v="99"',
                     'sec-ch-ua-mobile': '?0',
                     'sec-ch-ua-platform': '"Windows"',
@@ -562,7 +562,7 @@ async function callGraphQLApi(urls, csrf) {
 async function callFormUI(urls) {
     try {
         const curUrl = page.url();
-        if (!curUrl.includes('affiliate.shopee.co.id')) {
+        if (!curUrl.includes('affiliate.shopee.vn')) {
             await page.goto(CFG.SHOPEE_FORM, { waitUntil: 'domcontentloaded', timeout: 30000 });
             await sleep(3000);
         }

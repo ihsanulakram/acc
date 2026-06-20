@@ -35,7 +35,7 @@
                     <div class="relative">
                         <input type="text" id="inputLink" 
                             class="w-full bg-white border-2 border-[#FFD4E5] rounded-2xl py-4 pl-12 pr-4 text-gray-700 font-medium focus:border-[#FF69B4] focus:ring-4 focus:ring-[#FF69B4]/10 outline-none transition-all placeholder-gray-300"
-                            placeholder="https://shopee.co.id/product/...">
+                            placeholder="https://shopee.vn/product/...">
                         <i data-lucide="link" class="absolute left-4 top-1/2 -translate-y-1/2 text-[#FF69B4] w-5 h-5"></i>
                         <button onclick="document.getElementById('inputLink').value = '';" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-300 hover:text-red-400">
                             <i data-lucide="x" class="w-5 h-5"></i>

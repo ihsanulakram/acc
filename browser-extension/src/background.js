@@ -4,8 +4,8 @@
  */
 
 const CONFIG = {
-    SHOPEE_AFFILIATE_URL: 'https://affiliate.shopee.co.id',
-    GRAPHQL_ENDPOINT: 'https://affiliate.shopee.co.id/api/v3/gql?q=batchCustomLink',
+    SHOPEE_AFFILIATE_URL: 'https://affiliate.shopee.vn',
+    GRAPHQL_ENDPOINT: 'https://affiliate.shopee.vn/api/v3/gql?q=batchCustomLink',
     BATCH_SIZE: 10,
     API_TIMEOUT: 15000,
     RATE_LIMIT_DELAY: 2000,
@@ -135,7 +135,7 @@ async function checkSessionStatus() {
 }
 
 async function findOrCreateAffiliateTab() {
-    const tabs = await chrome.tabs.query({ url: '*://affiliate.shopee.co.id/*' });
+    const tabs = await chrome.tabs.query({ url: '*://affiliate.shopee.vn/*' });
     return tabs.length > 0 ? tabs[0] : null;
 }
 
@@ -146,7 +146,7 @@ async function openAffiliatePage() {
         return { success: true, tabId: tab.id };
     } else {
         const newTab = await chrome.tabs.create({
-            url: 'https://affiliate.shopee.co.id/offer/custom_link',
+            url: 'https://affiliate.shopee.vn/offer/custom_link',
             active: true
         });
         // Wait for page to load
@@ -160,7 +160,7 @@ async function getCSRFTokenFromAffiliate() {
         const tab = await findOrCreateAffiliateTab();
         if (!tab) {
             // Try to inject into current tab
-            return { success: false, error: 'Vui lòng mở trang affiliate.shopee.co.id trước' };
+            return { success: false, error: 'Vui lòng mở trang affiliate.shopee.vn trước' };
         }
 
         const result = await chrome.tabs.sendMessage(tab.id, { action: 'getCSRF' });
@@ -254,7 +254,7 @@ async function convertBatchAPI(links, csrf, sourceTab) {
     // Execute via content script (uses page's context/cookies)
     const tab = await findOrCreateAffiliateTab();
     if (!tab) {
-        throw new Error('Không tìm thấy tab affiliate.shopee.co.id');
+        throw new Error('Không tìm thấy tab affiliate.shopee.vn');
     }
 
     const result = await chrome.tabs.sendMessage(tab.id, {
@@ -368,7 +368,7 @@ async function runInlineConversion() {
     };
 
     try {
-        const resp = await fetch('https://affiliate.shopee.co.id/api/v3/gql?q=batchCustomLink', {
+        const resp = await fetch('https://affiliate.shopee.vn/api/v3/gql?q=batchCustomLink', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

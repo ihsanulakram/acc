@@ -107,7 +107,7 @@ $cookieString = implode('; ', $cookieList);
 
 // Build Headers
 $targetHeaders = [
-    'authority' => 'affiliate.shopee.co.id',
+    'authority' => 'affiliate.shopee.vn',
     'accept' => 'application/json, text/plain, */*',
     'accept-language' => 'vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5',
     'af-ac-enc-dat' => $headers['af-ac-enc-dat'] ?? '',
@@ -116,9 +116,9 @@ $targetHeaders = [
     'content-type' => 'application/json; charset=UTF-8',
     'cookie' => $cookieString,
     'csrf-token' => $cookies['csrftoken'] ?? '',
-    'origin' => 'https://affiliate.shopee.co.id',
+    'origin' => 'https://affiliate.shopee.vn',
     'priority' => 'u=1, i',
-    'referer' => 'https://affiliate.shopee.co.id/offer/custom_link',
+    'referer' => 'https://affiliate.shopee.vn/offer/custom_link',
     'sec-ch-ua' => '"Google Chrome";v="143", "Chromium";v="143", "Not A(Brand";v="24"',
     'sec-ch-ua-mobile' => '?1',
     'sec-ch-ua-platform' => '"Android"',
@@ -154,7 +154,7 @@ $payload = [
 ];
 
 // Execute cURL
-$ch = curl_init('https://affiliate.shopee.co.id/api/v3/gql?q=batchCustomLink');
+$ch = curl_init('https://affiliate.shopee.vn/api/v3/gql?q=batchCustomLink');
 curl_setopt_array($ch, [
     CURLOPT_HTTPHEADER => $curlHeaders,
     CURLOPT_POST => true,
@@ -246,7 +246,7 @@ if ($data && isset($data['data']['batchCustomLink'])) {
             'error' => '90309999',
             'message' => 'Cookies/Headers đã hết hạn. Vui lòng cập nhật lại!',
             'instructions' => [
-                '1. Mở https://affiliate.shopee.co.id và đăng nhập lại',
+                '1. Mở https://affiliate.shopee.vn và đăng nhập lại',
                 '2. Vào phần Cài đặt Admin -> Cập nhật Cookies',
                 '3. Hoặc dùng Bookmarklet để cập nhật tự động'
             ]

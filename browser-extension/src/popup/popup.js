@@ -89,7 +89,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         // Check session
         if (!session.isLoggedIn) {
-            showToast('Vui lòng đăng nhập affiliate.shopee.co.id trước!', 'error');
+            showToast('Vui lòng đăng nhập affiliate.shopee.vn trước!', 'error');
             return;
         }
 
@@ -157,10 +157,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     async function convertBatch(links) {
         // Send to content script on affiliate page
-        const [tab] = await chrome.tabs.query({ url: '*://affiliate.shopee.co.id/*' });
+        const [tab] = await chrome.tabs.query({ url: '*://affiliate.shopee.vn/*' });
         
         if (!tab) {
-            throw new Error('Không tìm thấy tab affiliate. Vui lòng mở affiliate.shopee.co.id');
+            throw new Error('Không tìm thấy tab affiliate. Vui lòng mở affiliate.shopee.vn');
         }
 
         const payload = {
@@ -252,7 +252,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     function openAffiliatePage() {
-        chrome.tabs.create({ url: 'https://affiliate.shopee.co.id/offer/custom_link' });
+        chrome.tabs.create({ url: 'https://affiliate.shopee.vn/offer/custom_link' });
     }
 
     function openToolPage() {

@@ -152,7 +152,7 @@ const TemplateLinkTool = () => {
                             <textarea
                                 value={templates.facebook}
                                 onChange={(e) => setTemplates({ ...templates, facebook: e.target.value })}
-                                placeholder="https://shopee.co.id/product/...?channel_type=fb..."
+                                placeholder="https://shopee.vn/product/...?channel_type=fb..."
                                 className="w-full h-24 p-4 rounded-xl border border-gray-200 focus:border-[#FF69B4] focus:ring-2 focus:ring-[#FF69B4]/20 outline-none resize-none font-mono text-sm bg-gray-50"
                             />
                         </div>
@@ -165,7 +165,7 @@ const TemplateLinkTool = () => {
                             <textarea
                                 value={templates.youtube}
                                 onChange={(e) => setTemplates({ ...templates, youtube: e.target.value })}
-                                placeholder="https://shopee.co.id/product/...?channel_type=youtube..."
+                                placeholder="https://shopee.vn/product/...?channel_type=youtube..."
                                 className="w-full h-24 p-4 rounded-xl border border-gray-200 focus:border-[#FF69B4] focus:ring-2 focus:ring-[#FF69B4]/20 outline-none resize-none font-mono text-sm bg-gray-50"
                             />
                         </div>

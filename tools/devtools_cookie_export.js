@@ -4,8 +4,8 @@
  * Script này lấy TẤT CẢ cookies (bao gồm HttpOnly) từ DevTools
  * 
  * CÁCH SỬ DỤNG:
- * 1. Mở https://affiliate.shopee.co.id và đăng nhập
- * 2. Nhấn F12 → Tab "Application" → Cookies → affiliate.shopee.co.id
+ * 1. Mở https://affiliate.shopee.vn và đăng nhập
+ * 2. Nhấn F12 → Tab "Application" → Cookies → affiliate.shopee.vn
  * 3. Chuyển sang Tab "Console"
  * 4. Paste đoạn code này và nhấn Enter
  * 5. Copy kết quả JSON và paste vào Admin Dashboard > Cài Đặt Affiliate
@@ -44,7 +44,7 @@
     console.log('');
     console.log('=== HƯỚNG DẪN LẤY COOKIES THỦ CÔNG ===');
     console.log('1. Nhấn F12 → Tab "Application"');
-    console.log('2. Bên trái, mở rộng "Cookies" → Click "https://affiliate.shopee.co.id"');
+    console.log('2. Bên trái, mở rộng "Cookies" → Click "https://affiliate.shopee.vn"');
     console.log('3. Bạn sẽ thấy bảng cookies với các cột: Name, Value, ...');
     console.log('4. Click chuột phải vào bất kỳ row nào → "Copy all"');
     console.log('');

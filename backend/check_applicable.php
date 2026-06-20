@@ -38,10 +38,10 @@ if (empty($productLink)) {
     exit;
 }
 
-// Function to expand short URLs (s.shopee.co.id, shope.ee, vn.shp.ee, etc.)
+// Function to expand short URLs (s.shopee.vn, shope.ee, vn.shp.ee, etc.)
 function expandShortUrl($url) {
     // Check if this is a short URL that needs expansion
-    // Match: s.shopee.co.id, vn.shp.ee, shope.ee, or any short path on shopee.co.id
+    // Match: s.shopee.vn, vn.shp.ee, shope.ee, or any short path on shopee.vn
     if (preg_match('/(s\.shopee\.vn|shp\.ee|shope\.ee)/i', $url) || 
         (preg_match('/shopee\.vn\/[a-zA-Z0-9]{5,15}$/i', $url) && !preg_match('/i\.\d+\.\d+/', $url))) {
         
@@ -117,7 +117,7 @@ if (!$shopId || !$itemId) {
 if (!$shopId || !$itemId) {
     echo json_encode([
         'success' => false, 
-        'message' => 'Không thể parse shop_id và item_id từ link. Hãy dùng link gốc dạng: shopee.co.id/...-i.SHOPID.ITEMID',
+        'message' => 'Không thể parse shop_id và item_id từ link. Hãy dùng link gốc dạng: shopee.vn/...-i.SHOPID.ITEMID',
         'original_link' => $originalLink,
         'expanded_link' => $productLink
     ]);

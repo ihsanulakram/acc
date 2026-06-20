@@ -35,7 +35,7 @@ function askQuestion(question) {
         console.log('🔵 Dang truy cap Shopee Affiliate...');
         console.log('   (Cho trang load xong...)\n');
 
-        await page.goto('https://affiliate.shopee.co.id/', {
+        await page.goto('https://affiliate.shopee.vn/', {
             waitUntil: 'domcontentloaded',
             timeout: 120000
         });

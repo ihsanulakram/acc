@@ -1,7 +1,7 @@
 <?php
 /**
  * Link Resolver - Bóc tách link Shopee từ URL rút gọn
- * dealgiare.com/xxx → shopee.co.id/product/xxx
+ * dealgiare.com/xxx → shopee.vn/product/xxx
  */
 
 /**
@@ -36,11 +36,11 @@ function resolveUrl($url, $maxRedirects = 5) {
  */
 function isShopeeUrl($url) {
     // Match all Shopee URL formats:
-    // - shopee.co.id, shopee.co.th, shopee.sg (standard)
+    // - shopee.vn, shopee.co.th, shopee.sg (standard)
     // - shp.ee, vn.shp.ee, th.shp.ee (short links) 
     // - shope.ee (older short links)
-    // - s.shopee.co.id (internal short)
-    // - affiliate.shopee.co.id
+    // - s.shopee.vn (internal short)
+    // - affiliate.shopee.vn
     return preg_match('/shopee\.(vn|co\.th|sg|com\.my|co\.id|ph)|shp\.ee|shope\.ee|s\.shopee|affiliate\.shopee/i', $url);
 }
 
@@ -48,7 +48,7 @@ function isShopeeUrl($url) {
  * Kiểm tra xem URL có phải là link rút gọn CẦN resolve không
  * 
  * Shopee Affiliate API chấp nhận TẤT CẢ link Shopee kể cả:
- * s.shopee.co.id, shp.ee, share.shopee.co.id → KHÔNG cần resolve!
+ * s.shopee.vn, shp.ee, share.shopee.vn → KHÔNG cần resolve!
  * 
  * Chỉ resolve link KHÔNG phải Shopee (bit.ly, dealgiare.com, etc.)
  */

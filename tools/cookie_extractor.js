@@ -1,13 +1,13 @@
 /**
  * Cookie Extractor v2 - Hướng dẫn lấy HttpOnly Cookies
- * Chạy trên trang affiliate.shopee.co.id Console
+ * Chạy trên trang affiliate.shopee.vn Console
  */
 (async function () {
     const API_URL = 'https://vuvumiu.uk/shopee_api/save_cookies.php';
 
     // Check if on Shopee
     if (!window.location.hostname.includes('shopee')) {
-        alert('⚠️ Vui lòng chạy trên trang affiliate.shopee.co.id!');
+        alert('⚠️ Vui lòng chạy trên trang affiliate.shopee.vn!');
         return;
     }
 
@@ -24,7 +24,7 @@
             
             <div style="background:rgba(255,255,255,0.1);padding:15px;border-radius:10px;margin-bottom:15px;">
                 <b>Bước 1:</b> Trong DevTools này, chuyển sang tab <b style="color:#4fc3f7;">Application</b><br>
-                <b>Bước 2:</b> Bên trái, click <b style="color:#4fc3f7;">Cookies</b> → <b style="color:#4fc3f7;">https://affiliate.shopee.co.id</b><br>
+                <b>Bước 2:</b> Bên trái, click <b style="color:#4fc3f7;">Cookies</b> → <b style="color:#4fc3f7;">https://affiliate.shopee.vn</b><br>
                 <b>Bước 3:</b> Tìm các cookies sau và copy giá trị:
                 <ul style="margin:10px 0;padding-left:20px;line-height:2;">
                     <li><code style="background:#333;padding:2px 6px;border-radius:4px;">csrftoken</code> (BẮT BUỘC)</li>

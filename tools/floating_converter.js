@@ -167,7 +167,7 @@
         };
 
         // Added ?q=batchCustomLink to match browser behavior exactly
-        const res = await fetch('https://affiliate.shopee.co.id/api/v3/gql?q=batchCustomLink', {
+        const res = await fetch('https://affiliate.shopee.vn/api/v3/gql?q=batchCustomLink', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

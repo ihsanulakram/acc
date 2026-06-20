@@ -4,11 +4,11 @@
  * (Bản deploy lên hosting)
  * 
  * Shopee Affiliate API chấp nhận TẤT CẢ link Shopee:
- * - shopee.co.id/product-xxx (link đầy đủ)
- * - s.shopee.co.id/xxx (link rút gọn nội bộ)
+ * - shopee.vn/product-xxx (link đầy đủ)
+ * - s.shopee.vn/xxx (link rút gọn nội bộ)
  * - shp.ee/xxx, vn.shp.ee/xxx (short link)
- * - share.shopee.co.id/xxx
- * - affiliate.shopee.co.id/xxx
+ * - share.shopee.vn/xxx
+ * - affiliate.shopee.vn/xxx
  * 
  * → Chỉ cần nhận diện đúng là link Shopee → queue ngay, KHÔNG cần resolve!
  * → Chỉ resolve khi link KHÔNG phải Shopee (bit.ly, nghien.co, etc.)

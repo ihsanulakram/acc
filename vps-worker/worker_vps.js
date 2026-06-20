@@ -14,8 +14,8 @@ puppeteer.use(StealthPlugin());
 
 const CONFIG = {
     API_BASE: 'https://vuvumiu.uk/shopee_api',
-    SHOPEE_FORM_URL: 'https://affiliate.shopee.co.id/offer/custom_link',
-    SHOPEE_API_URL: 'https://affiliate.shopee.co.id/api/v3/gql?q=batchCustomLink',
+    SHOPEE_FORM_URL: 'https://affiliate.shopee.vn/offer/custom_link',
+    SHOPEE_API_URL: 'https://affiliate.shopee.vn/api/v3/gql?q=batchCustomLink',
     POLL_INTERVAL: 3000,
     BATCH_SIZE: 10,
     MAX_RETRIES: 2,
@@ -65,9 +65,9 @@ async function convertViaApi(urls, csrf) {
                     headers: {
                         'Content-Type': 'application/json',
                         'csrf-token': csrfToken,
-                        'authority': 'affiliate.shopee.co.id',
-                        'origin': 'https://affiliate.shopee.co.id',
-                        'referer': 'https://affiliate.shopee.co.id/offer/custom_link',
+                        'authority': 'affiliate.shopee.vn',
+                        'origin': 'https://affiliate.shopee.vn',
+                        'referer': 'https://affiliate.shopee.vn/offer/custom_link',
                     },
                     body: JSON.stringify(postData),
                     credentials: 'include'
@@ -104,7 +104,7 @@ async function convertViaApi(urls, csrf) {
 async function convertViaForm(urls) {
     try {
         const currentUrl = page.url();
-        if (!currentUrl.includes('affiliate.shopee.co.id')) {
+        if (!currentUrl.includes('affiliate.shopee.vn')) {
             log('Dang mo lai trang affiliate...');
             await page.goto(CONFIG.SHOPEE_FORM_URL, {
                 waitUntil: 'domcontentloaded',

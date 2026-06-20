@@ -8,7 +8,7 @@ export default defineConfig({
   server: {
     proxy: {
       '/affiliate-api': {
-        target: 'https://affiliate.shopee.co.id',
+        target: 'https://affiliate.shopee.vn',
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/affiliate-api/, ''),
         configure: (proxy, options) => {
@@ -21,9 +21,9 @@ export default defineConfig({
             proxyReq.setHeader('affiliate-program-type', '1');
             proxyReq.setHeader('content-type', 'application/json; charset=UTF-8');
             proxyReq.setHeader('csrf-token', 'm8WbABcu-DgvVz3wFGal0a6CaVx5cwjNJRBk');
-            proxyReq.setHeader('origin', 'https://affiliate.shopee.co.id');
+            proxyReq.setHeader('origin', 'https://affiliate.shopee.vn');
             proxyReq.setHeader('priority', 'u=1, i');
-            proxyReq.setHeader('referer', 'https://affiliate.shopee.co.id/offer/custom_link');
+            proxyReq.setHeader('referer', 'https://affiliate.shopee.vn/offer/custom_link');
             proxyReq.setHeader('sec-ch-ua', '"Chromium";v="142", "Google Chrome";v="142", "Not_A Brand";v="99"');
             proxyReq.setHeader('sec-ch-ua-mobile', '?1');
             proxyReq.setHeader('sec-ch-ua-platform', '"Android"');

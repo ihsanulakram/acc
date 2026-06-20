@@ -1,9 +1,9 @@
 // ==UserScript==
 // @name         HYPER Worker v4.1 - Shopee
-// @namespace    https://affiliate.shopee.co.id
+// @namespace    https://affiliate.shopee.vn
 // @version      4.1
 // @description  Auto convert links with safer pacing
-// @match        https://affiliate.shopee.co.id/*
+// @match        https://affiliate.shopee.vn/*
 // @grant        none
 // @run-at       document-idle
 // ==/UserScript==
@@ -363,7 +363,7 @@
                 'csrf-token': csrf,
                 'X-Requested-With': 'XMLHttpRequest',
                 'Origin': location.origin,
-                'Referer': 'https://affiliate.shopee.co.id/offer/custom_link'
+                'Referer': 'https://affiliate.shopee.vn/offer/custom_link'
             },
             body: JSON.stringify({
                 operationName: 'batchGetCustomLink',
@@ -489,7 +489,7 @@
     window[CLOSE_FN] = closeWorker;
     window.__hyperWorkerTest = healthCheck;
     log('HYPER Worker v4.1 ready');
-    log('Chi nen chay 1 tab worker tren affiliate.shopee.co.id');
+    log('Chi nen chay 1 tab worker tren affiliate.shopee.vn');
     log('Neu bi verify/captcha, dung worker va giai captcha truoc');
 
     window.addEventListener('beforeunload', releaseLock);

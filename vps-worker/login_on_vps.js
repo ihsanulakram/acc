@@ -80,8 +80,8 @@ function findChrome() {
     const page = await browser.newPage();
     await page.setViewport({ width: 1920, height: 1080 });
 
-    log('Dang mo affiliate.shopee.co.id...');
-    await page.goto('https://affiliate.shopee.co.id/', {
+    log('Dang mo affiliate.shopee.vn...');
+    await page.goto('https://affiliate.shopee.vn/', {
         waitUntil: 'domcontentloaded',
         timeout: 60000
     });

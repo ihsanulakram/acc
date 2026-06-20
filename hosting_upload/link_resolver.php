@@ -1,7 +1,7 @@
 <?php
 /**
  * Link Resolver - Bóc tách link Shopee từ URL rút gọn
- * dealgiare.com/xxx → shopee.co.id/product/xxx
+ * dealgiare.com/xxx → shopee.vn/product/xxx
  */
 
 /**

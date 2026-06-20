@@ -36,7 +36,7 @@ if (!$chatId) exit;
 
 // Lệnh /start
 if ($text === '/start') {
-    sendMessage($chatId, "🛒 Gửi link Shopee → Nhận link Affiliate!\n\n⚡ Hệ thống sử dụng Browser Worker để convert nhanh hơn.\n💡 Đảm bảo Worker đang chạy ở affiliate.shopee.co.id");
+    sendMessage($chatId, "🛒 Gửi link Shopee → Nhận link Affiliate!\n\n⚡ Hệ thống sử dụng Browser Worker để convert nhanh hơn.\n💡 Đảm bảo Worker đang chạy ở affiliate.shopee.vn");
     exit;
 }
 
@@ -111,7 +111,7 @@ foreach ($results as $originalLink => $data) {
 if ($successCount > 0) {
     sendMessage($chatId, $processedText);
 } else {
-    sendMessage($chatId, "❌ Không thể convert. Hãy đảm bảo:\n1. Worker đang chạy ở affiliate.shopee.co.id\n2. Bạn đã đăng nhập tài khoản affiliate");
+    sendMessage($chatId, "❌ Không thể convert. Hãy đảm bảo:\n1. Worker đang chạy ở affiliate.shopee.vn\n2. Bạn đã đăng nhập tài khoản affiliate");
 }
 
 function sendMessage($chatId, $text) {
