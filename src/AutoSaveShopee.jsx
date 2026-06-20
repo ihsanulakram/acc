@@ -48,7 +48,7 @@ export default function AutoSaveShopee() {
         const codes = new Set();
 
         // Pattern 1: Extract từ Shopee URL params
-        // https://shopee.vn/...?code=VOUCHERCODE or voucher_code=ABC
+        // https://shopee.co.id/...?code=VOUCHERCODE or voucher_code=ABC
         const urlPatterns = [
             /[?&]code=([A-Z0-9]{4,25})/gi,
             /[?&]voucher_code=([A-Z0-9]{4,25})/gi,
@@ -108,7 +108,7 @@ export default function AutoSaveShopee() {
     };
 
     // Extract voucher links (promotionId) từ các link Shopee
-    // Link format: https://shopee.vn/voucher/details?evcode=XXX&promotionId=123456...
+    // Link format: https://shopee.co.id/voucher/details?evcode=XXX&promotionId=123456...
     const extractVoucherLinks = (text) => {
         if (!text || !text.trim()) return [];
 
@@ -116,7 +116,7 @@ export default function AutoSaveShopee() {
         const seenIds = new Set();
 
         // Pattern: Shopee voucher detail links
-        // https://shopee.vn/voucher/details?evcode=RlNWLTEzMTI2NzY5MjQyNjQ0NDg%3D&promotionId=1312676924264448
+        // https://shopee.co.id/voucher/details?evcode=RlNWLTEzMTI2NzY5MjQyNjQ0NDg%3D&promotionId=1312676924264448
         const voucherLinkPattern = /https?:\/\/(?:www\.)?shopee\.vn\/voucher\/details[^\s"'<>]*/gi;
 
         let match;
@@ -319,7 +319,7 @@ export default function AutoSaveShopee() {
         // Build script as array of lines to avoid template literal issues
         const lines = [
             '// --- SCRIPT AUTO LUU MA SHOPEE (Ho tro ca Ma va Link/Banner) ---',
-            '// Copy doan nay va dan vao Console (F12) tren trang Shopee.vn',
+            '// Copy doan nay va dan vao Console (F12) tren trang shopee.co.id',
             '(async function() {',
             `  const codes = ${JSON.stringify(codes)};`,
             `  const linkVouchers = ${JSON.stringify(linkVoucherData)};`,
@@ -342,7 +342,7 @@ export default function AutoSaveShopee() {
             '  // LUU BANG MA CODE',
             '  for (const code of codes) {',
             '    try {',
-            '      const response = await fetch("https://shopee.vn/api/v2/voucher_wallet/save_voucher", {',
+            '      const response = await fetch("https://shopee.co.id/api/v2/voucher_wallet/save_voucher", {',
             '        method: "POST",',
             '        headers: { "Content-Type": "application/json", "x-csrftoken": csrftoken },',
             '        body: JSON.stringify({ voucher_code: code })',
@@ -368,7 +368,7 @@ export default function AutoSaveShopee() {
             '      const body = { promotionid: parseInt(v.promotionId) };',
             '      if (v.signature) body.signature = v.signature;',
             '      if (v.evcode) body.voucher_code = v.evcode;',
-            '      const response = await fetch("https://shopee.vn/api/v2/voucher_wallet/save_voucher", {',
+            '      const response = await fetch("https://shopee.co.id/api/v2/voucher_wallet/save_voucher", {',
             '        method: "POST",',
             '        headers: { "Content-Type": "application/json", "x-csrftoken": csrftoken },',
             '        body: JSON.stringify(body)',
@@ -466,7 +466,7 @@ export default function AutoSaveShopee() {
                                     placeholder={`Paste nhiều mã/link cùng lúc, ví dụ:
 SALE1212
 VOUCHER50K
-https://shopee.vn/voucher/details?promotionId=123...
+https://shopee.co.id/voucher/details?promotionId=123...
 Hoặc: "Dùng mã GIAMGIA20 cho đơn 100k"`}
                                     rows={5}
                                     className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none font-mono text-sm transition-all resize-none"
@@ -692,7 +692,7 @@ ABC123
                                 <strong>Hướng dẫn (Chỉ làm trên máy tính):</strong>
                                 <ol className="list-decimal ml-5 mt-1 space-y-1">
                                     <li>Nhấn nút <strong>Copy Script</strong> bên dưới.</li>
-                                    <li>Mở trang <a href="https://shopee.vn" target="_blank" className="underline text-blue-600">Shopee.vn</a> (Đã đăng nhập).</li>
+                                    <li>Mở trang <a href="https://shopee.co.id" target="_blank" className="underline text-blue-600">shopee.co.id</a> (Đã đăng nhập).</li>
                                     <li>Nhấn phím <strong>F12</strong> (hoặc Fn+F12) để mở Developer Tools.</li>
                                     <li>Chọn tab <strong>Console</strong>.</li>
                                     <li>Dán (Ctrl+V) đoạn mã và nhấn <strong>Enter</strong>.</li>

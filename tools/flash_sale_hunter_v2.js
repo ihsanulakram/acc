@@ -1,10 +1,10 @@
 // ==UserScript==
 // @name         ⚡ Flash Sale Hunter PRO v2.4
-// @namespace     https://shopee.vn
+// @namespace     https://shopee.co.id
 // @version       2.4
 // @description   Lay san pham tu SESSION DANG HIEN THI tren trang - khong lay tat ca khung gio
-// @match         https://shopee.vn/*
-// @match         https://www.shopee.vn/*
+// @match         https://shopee.co.id/*
+// @match         https://www.shopee.co.id/*
 // @grant         none
 // @run-at        document-idle
 // ==/UserScript==
@@ -884,7 +884,7 @@
                 price_before_discount: priceBefore,
                 discount: discount,
                 sold: sold,
-                url: 'https://shopee.vn/product/' + sid + '/' + iid,
+                url: 'https://shopee.co.id/product/' + sid + '/' + iid,
                 flash_sale_stock: fsg ? (fsg.flash_sale_stock || 0) : 0,
                 flash_sale_promotionid: fsg ? (fsg.promotionid || 0) : 0
             };
@@ -992,7 +992,7 @@
             }
             log('Canh bao: Khong co promotionId trong URL!', 'err');
             log('Vui long vao trang Flash Sale cu the:', 'err');
-            log('VD: shopee.vn/flash-sale?promotionId=xxx', 'err');
+            log('VD: shopee.co.id/flash-sale?promotionId=xxx', 'err');
             if (n > 0) log('Tu trang: ' + n + ' SP', 'ok');
         }
     }, 500);

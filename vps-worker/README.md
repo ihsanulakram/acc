@@ -57,7 +57,7 @@ Edit `worker.js`:
 ```javascript
 const CFG = {
     API: 'https://vuvumiu.uk/shopee_api',
-    SHOPEE_FORM: 'https://affiliate.shopee.vn/offer/custom_link',
+    SHOPEE_FORM: 'https://affiliate.shopee.co.id/offer/custom_link',
     BATCH: 10,        // links per batch
     POLL_MS: 3000,   // poll every 3s
     PROXY_URL: '',    // leave empty or set proxy

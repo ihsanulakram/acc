@@ -1,9 +1,9 @@
 <?php
 $shopId = 1217464312;
 $endpoints = [
-    "INFO" => "https://shopee.vn/api/v4/product/get_shop_info?shopid=$shopId",
-    "V2" => "https://shopee.vn/api/v2/shop/get_voucher_list?shopid=$shopId",
-    "V4" => "https://shopee.vn/api/v4/shop/get_voucher_list?shopid=$shopId"
+    "INFO" => "https://shopee.co.id/api/v4/product/get_shop_info?shopid=$shopId",
+    "V2" => "https://shopee.co.id/api/v2/shop/get_voucher_list?shopid=$shopId",
+    "V4" => "https://shopee.co.id/api/v4/shop/get_voucher_list?shopid=$shopId"
 ];
 
 foreach ($endpoints as $key => $url) {

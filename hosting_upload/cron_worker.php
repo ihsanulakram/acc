@@ -119,7 +119,7 @@ $cookieString = implode('; ', $cookieList);
 
 // Build Headers
 $curlHeaders = [
-    'authority: affiliate.shopee.vn',
+    'authority: affiliate.shopee.co.id',
     'accept: application/json, text/plain, */*',
     'accept-language: vi-VN,vi;q=0.9',
     'af-ac-enc-dat: ' . ($headers['af-ac-enc-dat'] ?? ''),
@@ -127,8 +127,8 @@ $curlHeaders = [
     'affiliate-program-type: 1',
     'content-type: application/json; charset=UTF-8',
     'csrf-token: ' . ($cookies['csrftoken'] ?? ''),
-    'origin: https://affiliate.shopee.vn',
-    'referer: https://affiliate.shopee.vn/offer/custom_link',
+    'origin: https://affiliate.shopee.co.id',
+    'referer: https://affiliate.shopee.co.id/offer/custom_link',
     'sec-ch-ua: "Google Chrome";v="143", "Chromium";v="143"',
     'sec-ch-ua-mobile: ?1',
     'sec-ch-ua-platform: "Android"',
@@ -157,7 +157,7 @@ $payload = [
 ];
 
 // Execute cURL
-$ch = curl_init('https://affiliate.shopee.vn/api/v3/gql?q=batchCustomLink');
+$ch = curl_init('https://affiliate.shopee.co.id/api/v3/gql?q=batchCustomLink');
 curl_setopt_array($ch, [
     CURLOPT_HTTPHEADER => $curlHeaders,
     CURLOPT_POST => true,

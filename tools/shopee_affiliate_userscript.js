@@ -3,7 +3,7 @@
 // @namespace    http://tampermonkey.net/
 // @version      2.0
 // @description  Bridge for converting Shopee links via real browser session
-// @match        https://affiliate.shopee.vn/*
+// @match        https://affiliate.shopee.co.id/*
 // @grant        none
 // ==/UserScript==
 
@@ -75,7 +75,7 @@
             }));
 
             try {
-                const response = await fetch('https://affiliate.shopee.vn/api/v3/gql', {
+                const response = await fetch('https://affiliate.shopee.co.id/api/v3/gql', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'

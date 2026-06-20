@@ -26,11 +26,11 @@ if (!$shop_id || !is_numeric($shop_id)) {
 }
 
 // Gọi API Shopee
-$url = "https://shopee.vn/api/v4/shop/get_voucher_list?shopid={$shop_id}&limit=50&offset=0";
+$url = "https://shopee.co.id/api/v4/shop/get_voucher_list?shopid={$shop_id}&limit=50&offset=0";
 
 $headers = [
     'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-    'Referer: https://shopee.vn/shop/' . $shop_id,
+    'Referer: https://shopee.co.id/shop/' . $shop_id,
     'X-Requested-With: XMLHttpRequest',
     'Accept: application/json'
 ];

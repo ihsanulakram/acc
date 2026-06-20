@@ -2,7 +2,7 @@
  * HYPER Worker v5.0 — Stealth Console Edition
  * 
  * CÁCH DÙNG:
- * 1. Mở https://affiliate.shopee.vn và đăng nhập
+ * 1. Mở https://affiliate.shopee.co.id và đăng nhập
  * 2. Nhấn F12 → tab Console
  * 3. Copy TOÀN BỘ code này và paste vào Console
  * 4. Nhấn Enter
@@ -43,10 +43,10 @@
         // Thời gian nghỉ dài sau 1 burst (ms)
         restDelay: { min: 5000, max: 15000 },
         referers: [
-            'https://affiliate.shopee.vn/offer/custom_link',
-            'https://affiliate.shopee.vn/offer/product_link',
-            'https://affiliate.shopee.vn/dashboard',
-            'https://affiliate.shopee.vn/offer/shop_link',
+            'https://affiliate.shopee.co.id/offer/custom_link',
+            'https://affiliate.shopee.co.id/offer/product_link',
+            'https://affiliate.shopee.co.id/dashboard',
+            'https://affiliate.shopee.co.id/offer/shop_link',
         ],
     };
 
@@ -309,7 +309,7 @@
         if (CAPTCHA.autoOpenPopup && !captchaPopup) {
             try {
                 captchaPopup = window.open(
-                    'https://affiliate.shopee.vn/offer/custom_link',
+                    'https://affiliate.shopee.co.id/offer/custom_link',
                     '_blank', 'width=700,height=600,left=100,top=100'
                 );
                 log('Đã mở tab mới để giải captcha.', false);
@@ -329,7 +329,7 @@
                             body: JSON.stringify({
                                 operationName: 'batchGetCustomLink',
                                 query: 'query batchGetCustomLink($linkParams:[CustomLinkParam!],$sourceCaller:SourceCaller){batchCustomLink(linkParams:$linkParams,sourceCaller:$sourceCaller){shortLink longLink failCode}}',
-                                variables: { linkParams: [{ originalLink: 'https://shopee.vn', advancedLinkParams: {} }], sourceCaller: 'CUSTOM_LINK_CALLER' }
+                                variables: { linkParams: [{ originalLink: 'https://shopee.co.id', advancedLinkParams: {} }], sourceCaller: 'CUSTOM_LINK_CALLER' }
                             }),
                             credentials: 'include'
                         });
@@ -382,7 +382,7 @@
     // =====================================================
     // CORE
     // Shopee Affiliate API chấp nhận TẤT CẢ link Shopee:
-    // shopee.vn, s.shopee.vn, shp.ee, share.shopee.vn
+    // shopee.co.id, s.shopee.co.id, shp.ee, share.shopee.co.id
     // → Gửi thẳng, KHÔNG cần resolve!
     // =====================================================
     const fetchBatch = async (size) => {
@@ -413,7 +413,7 @@
                 'csrf-token': csrf,
                 'X-Requested-With': 'XMLHttpRequest',
                 'Origin': location.origin,
-                'Referer': 'https://affiliate.shopee.vn/offer/custom_link',
+                'Referer': 'https://affiliate.shopee.co.id/offer/custom_link',
             },
             body: JSON.stringify({
                 operationName: 'batchGetCustomLink',
@@ -467,7 +467,7 @@
                     body: JSON.stringify({
                         operationName: 'batchGetCustomLink',
                         query: 'query batchGetCustomLink($linkParams:[CustomLinkParam!],$sourceCaller:SourceCaller){batchCustomLink(linkParams:$linkParams,sourceCaller:$sourceCaller){shortLink longLink failCode}}',
-                        variables: { linkParams: [{ originalLink: 'https://shopee.vn', advancedLinkParams: {} }], sourceCaller: 'CUSTOM_LINK_CALLER' }
+                        variables: { linkParams: [{ originalLink: 'https://shopee.co.id', advancedLinkParams: {} }], sourceCaller: 'CUSTOM_LINK_CALLER' }
                     }),
                     credentials: 'include'
                 });

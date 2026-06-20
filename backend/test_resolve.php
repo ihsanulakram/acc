@@ -78,7 +78,7 @@ echo "\n=== URL Analysis ===\n";
 if (preg_match('/shopee\.vn\/[^\/]+\.(\d+)\.(\d+)/', $url, $m)) {
     echo "✅ Product URL detected! Shop ID: {$m[1]}, Item ID: {$m[2]}\n";
 } elseif (preg_match('/s\.shopee\.vn/', $url)) {
-    echo "⚠️ Short URL (s.shopee.vn) - NOT suitable for Affiliate API!\n";
+    echo "⚠️ Short URL (s.shopee.co.id) - NOT suitable for Affiliate API!\n";
 } elseif (preg_match('/shopee\.vn\/product\/(\d+)\/(\d+)/', $url, $m)) {
     echo "✅ Product URL (new format)! Shop ID: {$m[1]}, Item ID: {$m[2]}\n";
 } else {

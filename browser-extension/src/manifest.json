@@ -10,9 +10,9 @@
     "contextMenus"
   ],
   "host_permissions": [
-    "https://affiliate.shopee.vn/*",
-    "https://shopee.vn/*",
-    "https://*.shopee.vn/*",
+    "https://affiliate.shopee.co.id/*",
+    "https://shopee.co.id/*",
+    "https://*.shopee.co.id/*",
     "https://vuvumiu.uk/*"
   ],
   "background": {
@@ -32,9 +32,9 @@
   "content_scripts": [
     {
       "matches": [
-        "https://affiliate.shopee.vn/*",
-        "https://shopee.vn/*",
-        "https://www.shopee.vn/*"
+        "https://affiliate.shopee.co.id/*",
+        "https://shopee.co.id/*",
+        "https://www.shopee.co.id/*"
       ],
       "js": ["content-script.js"],
       "css": ["content-style.css"],

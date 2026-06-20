@@ -1,4 +1,10 @@
-# Sensitive data
+# .continueignore - Konfigurasi Gabungan untuk Project 'acc'
+# (Sudah termasuk aturan bawaan Anda + Optimasi untuk AI)
+
+# =========================================================================
+# 1. SENSITIVE DATA (Sesi, Cookie, File Sementara)
+# Sangat penting agar kredensial bot tidak terkirim ke server AI
+# =========================================================================
 **/session.json
 **/cookies.json
 **/input.txt
@@ -7,19 +13,46 @@
 **/upload.txt
 **/remote_cmd.txt
 
-# Build outputs
-**/*.zip
-**/dist/
+# =========================================================================
+# 2. DEPENDENCY LOCK FILES & PACKAGES
+# Menghemat ratusan ribu baris token AI
+# =========================================================================
+package-lock.json
+vps-worker/package-lock.json
+node_modules/
 **/node_modules/
 
-# IDE
+# =========================================================================
+# 3. PRODUCTION BUILD ASSETS & TEMPORARY FOLDERS
+# Mengabaikan file minified/hasil kompilasi
+# =========================================================================
+**/*.zip
+**/dist/
+hosting_deploy/assets/
+temp_restore/
+temp_unzip/
+
+# =========================================================================
+# 4. MEDIA & BINARY ASSETS
+# AI berbasis teks tidak perlu membaca gambar
+# =========================================================================
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.gif
+*.ico
+backend/assets/*.png
+public/*.png
+hosting_deploy/*.png
+browser-extension/src/icons/
+
+# =========================================================================
+# 5. SYSTEM, IDE CONFIGURATIONS & LOGS
+# =========================================================================
 .vscode/
 .idea/
 *.swp
-
-# OS
 .DS_Store
 Thumbs.db
-
-# Logs
 *.log

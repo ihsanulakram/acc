@@ -817,7 +817,7 @@ const ShopeeVoucherTool = () => {
                         <div className="flex gap-2">
                             <input
                                 type="text"
-                                placeholder="https://shopee.vn/product-i.123456.789012"
+                                placeholder="https://shopee.co.id/product-i.123456.789012"
                                 className="flex-1 p-3 border-2 border-[#FFD4E5] rounded-xl text-sm focus:border-[#FF69B4] outline-none"
                                 value={productLink}
                                 onChange={(e) => setProductLink(e.target.value)}

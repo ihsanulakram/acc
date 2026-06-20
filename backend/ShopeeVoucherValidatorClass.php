@@ -5,7 +5,7 @@
  */
 
 class ShopeeVoucherValidator {
-    private $baseApi = "https://shopee.vn/api/v4";
+    private $baseApi = "https://shopee.co.id/api/v4";
     private $cookie = "";
     private $csrfToken = "";
     private $headers = [];
@@ -62,7 +62,7 @@ class ShopeeVoucherValidator {
             'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
             'Accept: application/json',
             'Accept-Language: vi-VN,vi;q=0.9,en;q=0.8',
-            'Referer: https://shopee.vn/',
+            'Referer: https://shopee.co.id/',
             'Content-Type: application/json',
             'X-Shopee-Language: vi',
             'X-Requested-With: XMLHttpRequest',
@@ -191,7 +191,7 @@ class ShopeeVoucherValidator {
                 'model_id' => $modelId,
                 'price' => $price,
                 'price_formatted' => number_format($priceFormatted, 0, ',', '.') . 'đ',
-                'image' => isset($item['image']) ? "https://cf.shopee.vn/file/{$item['image']}" : '',
+                'image' => isset($item['image']) ? "https://cf.shopee.co.id/file/{$item['image']}" : '',
                 'shop_name' => $item['shop_location'] ?? '',
                 'category_id' => $item['catid'] ?? 0
             ]
